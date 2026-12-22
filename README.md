@@ -23,7 +23,7 @@ Audit RTL-to-layout checks and evaluate bounded agent repairs.
 
 ## Quick start
 
-Use Python 3.9+, Node 22, Podman and sibling checkouts of the eight digital EDA MCP servers. Run `npm ci && npm run build` in each checkout. The current workflow uses source revisions that differ from the npm releases. The SPICE server supports separate analog experiments. For a saved run you can use the auditor with Python alone.
+Use Python 3.12 and Node.js 22 for development. The Python CLI supports 3.9+ and the MCP servers require Node.js 20+. For live runs, use Podman and sibling checkouts of the eight digital EDA MCP servers. Run `npm ci && npm run build` in each checkout. The current workflow uses source revisions that differ from the npm releases. The SPICE server supports separate analog experiments. For a saved run you can use the auditor with Python alone.
 
 ```sh
 ./bin/asic audit results/sky130-counter/run.json

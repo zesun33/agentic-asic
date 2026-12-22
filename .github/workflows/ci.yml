@@ -12,8 +12,12 @@ permissions:
 
 jobs:
   verify:
-    name: verify.sh --quick
-    runs-on: ubuntu-latest
+    name: Quick checks on Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.9', '3.12']
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -22,7 +26,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
 
       - name: Set up Node
         uses: actions/setup-node@v4
