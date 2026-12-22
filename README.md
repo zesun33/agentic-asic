@@ -2,19 +2,17 @@
 
 <!-- BEGIN GENERATED PROJECT GUIDE -->
 
-## Purpose and first steps
+## Agentic ASIC verification
 
-Audit RTL-to-layout checks and evaluate bounded agent repairs.
+Trace RTL repairs from failing tests to synthesis, timing and layout checks.
 
-**Who it is for:** Hardware engineers combining several EDA stages into one repeatable workflow.
+The workflow records the original clock constraint, stage decisions and file hashes. An independent testbench caught an elastic-buffer bug on cycle 3 and accepted the repair over 2,062 cycles.
 
-**First task:** Run the live server doctor and counter demo, then audit the stored SKY130 example.
+The SKY130 counter met 2 ns at one extracted corner and passed top-level LVS. The 32×32 register file missed timing at 10 ns.
 
-**What to expect:** A check-by-check report, independent evidence audit and recorded blinded repair experiment.
+[Elastic-buffer repair and implementation](benchmark/README.md#carry-a-repair-through-implementation)
 
-**Current scope:** Local schema 2.0 checks preserve original constraints. The SKY130 counter passed extracted timing and top-level LVS at 2 ns. The register file remains open.
-
-**Start here:** [Run and audit the counter](README.md#quick-start).
+Run `./bin/asic audit results/sky130-counter/run.json` to check the preserved files and verdict.
 
 **Related projects:** [hw-agent-scaffold](https://github.com/zesun33/hw-agent-scaffold), [mcp-openroad](https://github.com/zesun33/mcp-openroad), [mcp-gds](https://github.com/zesun33/mcp-gds).
 
