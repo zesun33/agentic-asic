@@ -1,0 +1,3 @@
+# Audits check exact bytes, including line endings, after checkout.
+results/** -text
+*.gds binary

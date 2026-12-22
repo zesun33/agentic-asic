@@ -80,15 +80,35 @@ def run_formal_stage(
             step = fa.get("step", "?") if isinstance(fa, dict) else "?"
             diagnostics.append(f"Counterexample: {name} at {loc} (step {step})")
 
-        passed = verdict == "PROVEN"
+        expected = "BOUNDED_PASS" if mode == "bmc" else "PROVEN"
+        passed = (
+            res.get("success") is True
+            and verdict == expected
+            and not failed
+            and not res.get("errors")
+            and res.get("mode") == mode
+            and (mode != "bmc" or res.get("depth") == depth)
+        )
+        status = (
+            "PASS"
+            if passed
+            else "FAIL"
+            if verdict == "FAILED"
+            else "TOOL_ERROR"
+            if verdict in ("ERROR", "TIMEOUT")
+            else "INCONCLUSIVE"
+        )
         return FormalStageResult(
             stage_name="formal",
             passed=passed,
+            status=status,
             verdict=verdict,
             failed_assertions=failed if isinstance(failed, list) else [],
             diagnostics=diagnostics,
             details=res if isinstance(res, dict) else {},
-            error_message=None if passed else f"Formal verdict {verdict} (need PROVEN)",
+            error_message=None
+            if passed
+            else f"Formal verdict {verdict} (need {expected})",
         )
     except Exception as e:
         return FormalStageResult(

@@ -1,0 +1,9 @@
+The routed counter in results/sky130-counter includes cell geometry from
+the SkyWater SKY130 high-density standard-cell library (sky130_fd_sc_hd).
+
+Copyright 2020 The SkyWater PDK Authors
+https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd
+Apache License, Version 2.0 (see LICENSE)
+
+The counter's placement, routing and top-level interconnect were generated
+for this experiment. The PDK revision is recorded in results/eda-manifest.json.

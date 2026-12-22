@@ -1,0 +1,472 @@
+[INFO ODB-0222] Reading LEF file: /pdk/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+[INFO ODB-0223]     Created 14 technology layers
+[INFO ODB-0224]     Created 25 technology vias
+[INFO ODB-0226] Finished LEF file:  /pdk/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+[INFO ODB-0222] Reading LEF file: /pdk/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /pdk/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0225]     Created 437 library cells
+[INFO ODB-0226] Finished LEF file:  /pdk/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+[WARNING IFP-0028] Core area lower left (15.000, 15.000) snapped to (15.180, 16.320).
+[INFO IFP-0001] Added 138 rows of 821 site unithd.
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0010] Tentative 0 to set up sections.
+[INFO PPL-0001] Number of slots           1484
+[INFO PPL-0002] Number of I/O             114
+[INFO PPL-0003] Number of I/O w/sink      114
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0006] Slots increase factor     0.01
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 27734.02 um.
+[INFO TAP-0004] Inserted 276 endcaps.
+[INFO TAP-0005] Inserted 1890 tapcells.
+MCP_PDN_PITCH 56
+[INFO PDN-0001] Inserting grid: grid
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: 460 2720
+[INFO GPL-0004] CoreAreaLxLy: 15180 16320
+[INFO GPL-0005] CoreAreaUxUy: 392840 391680
+[INFO GPL-0006] NumInstances: 6260
+[INFO GPL-0007] NumPlaceInstances: 4094
+[INFO GPL-0008] NumFixedInstances: 2166
+[INFO GPL-0009] NumDummyInstances: 0
+[INFO GPL-0010] NumNets: 4144
+[INFO GPL-0011] NumPins: 17527
+[INFO GPL-0012] DieAreaLxLy: 0 0
+[INFO GPL-0013] DieAreaUxUy: 407950 407950
+[INFO GPL-0014] CoreAreaLxLy: 15180 16320
+[INFO GPL-0015] CoreAreaUxUy: 392840 391680
+[INFO GPL-0016] CoreArea: 141758457600
+[INFO GPL-0017] NonPlaceInstsArea: 3746092800
+[INFO GPL-0018] PlaceInstsArea: 49996700800
+[INFO GPL-0019] Util(%): 36.23
+[INFO GPL-0020] StdInstsArea: 49996700800
+[INFO GPL-0021] MacroInstsArea: 0
+[INFO GPL-0031] FillerInit: NumGCells: 11483
+[INFO GPL-0032] FillerInit: NumGNets: 4144
+[INFO GPL-0033] FillerInit: NumGPins: 17527
+[INFO GPL-0023] TargetDensity: 1.00
+[INFO GPL-0024] AveragePlaceInstArea: 12212188
+[INFO GPL-0025] IdealBinArea: 12212188
+[INFO GPL-0026] IdealBinCnt: 11607
+[INFO GPL-0027] TotalBinArea: 141758457600
+[INFO GPL-0028] BinCnt: 64 64
+[INFO GPL-0029] BinSize: 5901 5865
+[INFO GPL-0030] NumBins: 4096
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: 460 2720
+[INFO GPL-0004] CoreAreaLxLy: 15180 16320
+[INFO GPL-0005] CoreAreaUxUy: 392840 391680
+[INFO GPL-0006] NumInstances: 6260
+[INFO GPL-0007] NumPlaceInstances: 4094
+[INFO GPL-0008] NumFixedInstances: 2166
+[INFO GPL-0009] NumDummyInstances: 0
+[INFO GPL-0010] NumNets: 4144
+[INFO GPL-0011] NumPins: 17527
+[INFO GPL-0012] DieAreaLxLy: 0 0
+[INFO GPL-0013] DieAreaUxUy: 407950 407950
+[INFO GPL-0014] CoreAreaLxLy: 15180 16320
+[INFO GPL-0015] CoreAreaUxUy: 392840 391680
+[INFO GPL-0016] CoreArea: 141758457600
+[INFO GPL-0017] NonPlaceInstsArea: 3746092800
+[INFO GPL-0018] PlaceInstsArea: 49996700800
+[INFO GPL-0019] Util(%): 36.23
+[INFO GPL-0020] StdInstsArea: 49996700800
+[INFO GPL-0021] MacroInstsArea: 0
+[InitialPlace]  Iter: 1 CG residual: 0.00000009 HPWL: 59932160
+[InitialPlace]  Iter: 2 CG residual: 0.00000011 HPWL: 42519536
+[InitialPlace]  Iter: 3 CG residual: 0.00000011 HPWL: 42383053
+[InitialPlace]  Iter: 4 CG residual: 0.00000011 HPWL: 42459580
+[InitialPlace]  Iter: 5 CG residual: 0.00000011 HPWL: 42456237
+[INFO GPL-0031] FillerInit: NumGCells: 5689
+[INFO GPL-0032] FillerInit: NumGNets: 4144
+[INFO GPL-0033] FillerInit: NumGPins: 17527
+[INFO GPL-0023] TargetDensity: 0.50
+[INFO GPL-0024] AveragePlaceInstArea: 12212188
+[INFO GPL-0025] IdealBinArea: 24424376
+[INFO GPL-0026] IdealBinCnt: 5803
+[INFO GPL-0027] TotalBinArea: 141758457600
+[INFO GPL-0028] BinCnt: 64 64
+[INFO GPL-0029] BinSize: 5901 5865
+[INFO GPL-0030] NumBins: 4096
+[NesterovSolve] Iter: 1 overflow: 0.996803 HPWL: 16844797
+[NesterovSolve] Iter: 10 overflow: 0.994976 HPWL: 18593294
+[NesterovSolve] Iter: 20 overflow: 0.99468 HPWL: 19008391
+[NesterovSolve] Iter: 30 overflow: 0.994626 HPWL: 19065582
+[NesterovSolve] Iter: 40 overflow: 0.994652 HPWL: 19004974
+[NesterovSolve] Iter: 50 overflow: 0.994654 HPWL: 18995572
+[NesterovSolve] Iter: 60 overflow: 0.994629 HPWL: 19025647
+[NesterovSolve] Iter: 70 overflow: 0.994606 HPWL: 19043005
+[NesterovSolve] Iter: 80 overflow: 0.994605 HPWL: 19042032
+[NesterovSolve] Iter: 90 overflow: 0.994599 HPWL: 19050645
+[NesterovSolve] Iter: 100 overflow: 0.994586 HPWL: 19072353
+[NesterovSolve] Iter: 110 overflow: 0.994567 HPWL: 19101802
+[NesterovSolve] Iter: 120 overflow: 0.99453 HPWL: 19149852
+[NesterovSolve] Iter: 130 overflow: 0.994419 HPWL: 19248496
+[NesterovSolve] Iter: 140 overflow: 0.994028 HPWL: 19464035
+[NesterovSolve] Iter: 150 overflow: 0.9933 HPWL: 19956716
+[NesterovSolve] Iter: 160 overflow: 0.992953 HPWL: 21034892
+[NesterovSolve] Iter: 170 overflow: 0.992197 HPWL: 22944918
+[NesterovSolve] Iter: 180 overflow: 0.989685 HPWL: 25371701
+[NesterovSolve] Iter: 190 overflow: 0.986186 HPWL: 28913811
+[NesterovSolve] Iter: 200 overflow: 0.979706 HPWL: 33914566
+[NesterovSolve] Iter: 210 overflow: 0.972328 HPWL: 39395500
+[NesterovSolve] Iter: 220 overflow: 0.962453 HPWL: 45045895
+[NesterovSolve] Iter: 230 overflow: 0.948816 HPWL: 51111930
+[NesterovSolve] Iter: 240 overflow: 0.932387 HPWL: 58013318
+[NesterovSolve] Iter: 250 overflow: 0.909001 HPWL: 67508490
+[NesterovSolve] Iter: 260 overflow: 0.881982 HPWL: 74423605
+[NesterovSolve] Iter: 270 overflow: 0.847559 HPWL: 81731980
+[NesterovSolve] Iter: 280 overflow: 0.811458 HPWL: 87743006
+[NesterovSolve] Iter: 290 overflow: 0.768507 HPWL: 94332190
+[NesterovSolve] Iter: 300 overflow: 0.720447 HPWL: 98494665
+[NesterovSolve] Iter: 310 overflow: 0.669373 HPWL: 102901297
+[NesterovSolve] Iter: 320 overflow: 0.617214 HPWL: 107837723
+[NesterovSolve] Iter: 330 overflow: 0.568356 HPWL: 113178205
+[NesterovSolve] Iter: 340 overflow: 0.520101 HPWL: 116478377
+[NesterovSolve] Iter: 350 overflow: 0.467796 HPWL: 119368044
+[NesterovSolve] Iter: 360 overflow: 0.414655 HPWL: 122653995
+[NesterovSolve] Iter: 370 overflow: 0.361621 HPWL: 125196526
+[NesterovSolve] Iter: 380 overflow: 0.309122 HPWL: 126532254
+[NesterovSolve] Iter: 390 overflow: 0.26904 HPWL: 127814633
+[NesterovSolve] Iter: 400 overflow: 0.233062 HPWL: 128695935
+[NesterovSolve] Iter: 410 overflow: 0.200299 HPWL: 129346324
+[NesterovSolve] Iter: 420 overflow: 0.16964 HPWL: 129939316
+[NesterovSolve] Iter: 430 overflow: 0.146096 HPWL: 130199021
+[NesterovSolve] Iter: 440 overflow: 0.120917 HPWL: 130427109
+[NesterovSolve] Iter: 450 overflow: 0.101924 HPWL: 130614432
+[NesterovSolve] Finished with Overflow: 0.098610
+Placement Analysis
+---------------------------------
+total displacement       8905.3 u
+average displacement        1.4 u
+max displacement            9.5 u
+original HPWL          130683.8 u
+legalized HPWL         138315.6 u
+delta HPWL                    6 %
+
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_4
+                    sky130_fd_sc_hd__clkbuf_8
+                    sky130_fd_sc_hd__clkbuf_16
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 1024 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 3 buffer(s) types.
+[INFO CTS-0200] 0 placement blockages have been identified.
+[INFO CTS-0201] 0 placed hard macros will be treated like blockages.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 1024.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0206] Best clustering solution was found from clustering size of 10 and clustering diameter of 50.
+[INFO CTS-0019]  Total number of sinks after clustering: 63.
+[INFO CTS-0024]  Normalized sink region: [(1.92713, 3.42222), (22.4762, 26.8203)].
+[INFO CTS-0025]     Width:  20.5491.
+[INFO CTS-0026]     Height: 23.3981.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 32
+    Sub-region size: 20.5491 X 11.6990
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 16
+    Sub-region size: 10.2745 X 11.6990
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 3
+    Direction: Vertical
+    Sinks per sub-region: 8
+    Sub-region size: 10.2745 X 5.8495
+[INFO CTS-0034]     Segment length (rounded): 2.
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 63.
+[INFO CTS-0018]     Created 72 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 3.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 3.
+[INFO CTS-0015]     Created 72 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 7:2, 8:5, 9:1, 13:2, 14:2, 15:10, 16:26, 17:14, 18:5, 19:4..
+[INFO CTS-0017]     Max level of the clock tree: 3.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 1024
+[INFO CTS-0100]  Leaf buffers 63
+[INFO CTS-0101]  Average sink wire length 493.69 um
+[INFO CTS-0102]  Path depth 3 - 3
+Placement Analysis
+---------------------------------
+total displacement        497.6 u
+average displacement        0.1 u
+max displacement            9.0 u
+original HPWL          145006.2 u
+legalized HPWL         145317.3 u
+delta HPWL                    0 %
+
+MCP_TIMING_BEGIN initial
+MCP_RC placement
+MCP_CLOCK 1 10.000000 1024
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _6755_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.400000    0.400000 ^ input external delay
+   0.000000    0.400000 ^ rst_n (in)
+   0.252442    0.652442 ^ _6755_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+               0.652442   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.551622   10.551622   clock network delay (propagated)
+   0.000000   10.551622   clock reconvergence pessimism
+              10.551622 ^ _6755_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.127180   10.678802   library recovery time
+              10.678802   data required time
+-----------------------------------------------------------------
+              10.678802   data required time
+              -0.652442   data arrival time
+-----------------------------------------------------------------
+              10.026361   slack (MET)
+
+
+Startpoint: raddr_a[4] (input port clocked by clk)
+Endpoint: rdata_a[12] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.400000    0.400000 ^ input external delay
+   0.000000    0.400000 ^ raddr_a[4] (in)
+   6.313762    6.713762 ^ _3488_/Y (sky130_fd_sc_hd__nor3b_1)
+   1.587135    8.300897 ^ _3525_/X (sky130_fd_sc_hd__and2_0)
+   0.240330    8.541227 v _3913_/Y (sky130_fd_sc_hd__a22oi_1)
+   0.242170    8.783398 ^ _3918_/Y (sky130_fd_sc_hd__nand4_1)
+   0.226872    9.010269 ^ _3924_/X (sky130_fd_sc_hd__or3b_1)
+   0.002155    9.012424 ^ rdata_a[12] (out)
+               9.012424   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (propagated)
+   0.000000   10.000000   clock reconvergence pessimism
+  -0.400000    9.600000   output external delay
+               9.600000   data required time
+-----------------------------------------------------------------
+               9.600000   data required time
+              -9.012424   data arrival time
+-----------------------------------------------------------------
+               0.587576   slack (MET)
+
+
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _6189_ (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.400000    0.400000 ^ input external delay
+   0.000000    0.400000 ^ rst_n (in)
+   0.084178    0.484178 ^ _6189_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+               0.484178   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.570405    0.570405   clock network delay (propagated)
+   0.000000    0.570405   clock reconvergence pessimism
+               0.570405 ^ _6189_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.352620    0.923025   library removal time
+               0.923025   data required time
+-----------------------------------------------------------------
+               0.923025   data required time
+              -0.484178   data arrival time
+-----------------------------------------------------------------
+              -0.438847   slack (VIOLATED)
+
+
+Startpoint: wdata[17] (input port clocked by clk)
+Endpoint: _6605_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.400000    0.400000 ^ input external delay
+   0.000000    0.400000 ^ wdata[17] (in)
+   0.034897    0.434897 v _5563_/Y (sky130_fd_sc_hd__nand2_1)
+   0.055075    0.489971 ^ _5564_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.000010    0.489981 ^ _6605_/D (sky130_fd_sc_hd__dfrtp_1)
+               0.489981   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.565682    0.565682   clock network delay (propagated)
+   0.000000    0.565682   clock reconvergence pessimism
+               0.565682 ^ _6605_/CLK (sky130_fd_sc_hd__dfrtp_1)
+  -0.038526    0.527156   library hold time
+               0.527156   data required time
+-----------------------------------------------------------------
+               0.527156   data required time
+              -0.489981   data arrival time
+-----------------------------------------------------------------
+              -0.037174   slack (VIOLATED)
+
+
+wns 0.000000
+tns 0.000000
+MCP_SETUP
+worst slack 0.587576
+MCP_HOLD
+worst slack -0.438847
+MCP_TIMING_END
+[INFO RSZ-0046] Found 2048 endpoints with hold violations.
+[WARNING RSZ-0064] Unable to repair all hold checks within margin.
+[INFO RSZ-0032] Inserted 32 hold buffers.
+Placement Analysis
+---------------------------------
+total displacement        122.1 u
+average displacement        0.0 u
+max displacement            6.9 u
+original HPWL          145439.3 u
+legalized HPWL         145461.6 u
+delta HPWL                    0 %
+
+[INFO DPL-0001] Placed 13368 filler instances.
+MCP_TIMING_BEGIN final
+MCP_RC global-routing
+MCP_CLOCK 1 10.000000 1024
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _6818_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.400000    0.400000 ^ input external delay
+   0.000000    0.400000 ^ rst_n (in)
+   0.466645    0.866645 ^ _6818_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+               0.866645   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.544249   10.544250   clock network delay (propagated)
+   0.000000   10.544250   clock reconvergence pessimism
+              10.544250 ^ _6818_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.019143   10.563393   library recovery time
+              10.563393   data required time
+-----------------------------------------------------------------
+              10.563393   data required time
+              -0.866645   data arrival time
+-----------------------------------------------------------------
+               9.696748   slack (MET)
+
+
+Startpoint: raddr_a[0] (input port clocked by clk)
+Endpoint: rdata_a[7] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.400000    0.400000 ^ input external delay
+   0.000000    0.400000 ^ raddr_a[0] (in)
+   7.050759    7.450759 ^ _3506_/Y (sky130_fd_sc_hd__nor3b_1)
+   1.411601    8.862360 ^ _3517_/X (sky130_fd_sc_hd__and2_0)
+   0.247806    9.110167 v _3743_/Y (sky130_fd_sc_hd__a22oi_1)
+   0.243578    9.353745 ^ _3744_/Y (sky130_fd_sc_hd__nand4_1)
+   0.280965    9.634709 ^ _3766_/X (sky130_fd_sc_hd__or3_1)
+   0.004909    9.639618 ^ rdata_a[7] (out)
+               9.639618   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (propagated)
+   0.000000   10.000000   clock reconvergence pessimism
+  -0.400000    9.600000   output external delay
+               9.600000   data required time
+-----------------------------------------------------------------
+               9.600000   data required time
+              -9.639618   data arrival time
+-----------------------------------------------------------------
+              -0.039618   slack (VIOLATED)
+
+
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _6301_ (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.400000    0.400000 ^ input external delay
+   0.000000    0.400000 ^ rst_n (in)
+   0.047633    0.447633 ^ _6301_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+               0.447633   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.578375    0.578375   clock network delay (propagated)
+   0.000000    0.578375   clock reconvergence pessimism
+               0.578375 ^ _6301_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.336452    0.914826   library removal time
+               0.914826   data required time
+-----------------------------------------------------------------
+               0.914826   data required time
+              -0.447633   data arrival time
+-----------------------------------------------------------------
+              -0.467194   slack (VIOLATED)
+
+
+Startpoint: _6485_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _6485_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.561838    0.561838   clock network delay (propagated)
+   0.000000    0.561838 ^ _6485_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.359452    0.921290 ^ _6485_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.127932    1.049222 ^ _5431_/X (sky130_fd_sc_hd__mux2_1)
+   0.000049    1.049271 ^ _6485_/D (sky130_fd_sc_hd__dfrtp_1)
+               1.049271   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.561838    0.561838   clock network delay (propagated)
+   0.000000    0.561838   clock reconvergence pessimism
+               0.561838 ^ _6485_/CLK (sky130_fd_sc_hd__dfrtp_1)
+  -0.033084    0.528754   library hold time
+               0.528754   data required time
+-----------------------------------------------------------------
+               0.528754   data required time
+              -1.049271   data arrival time
+-----------------------------------------------------------------
+               0.520516   slack (MET)
+
+
+wns -0.039618
+tns -0.145515
+MCP_SETUP
+worst slack -0.039618
+MCP_HOLD
+worst slack -0.467194
+MCP_TIMING_END
+PNR_COMPLETE: global.def
+

@@ -8,7 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
-- Signoff reports Sky130 `li.6` LEF-abstract pin hits as informational DRC (`drc_informational`), separate from actionable `drc_violations`.
+
+- Schema 2.0 records the original requirements, individual check outcomes, hashed artifacts and separately graded alternative attempts.
+- Added live server discovery, fixed-clock exploration, independent evidence audit and a blinded repair benchmark.
+- Replaced abstract SKY130 results with a powered, extracted counter comparison. Register-file implementation remains open.
 
 ## [0.2.1] - 2026-09-07
 

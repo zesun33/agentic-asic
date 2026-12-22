@@ -1,0 +1,16 @@
+* Hierarchical SPICE schematic generated from synthesis netlist for LVS.
+* Cell port order follows the PDK models; unconnected supply pins tie to global supplies.
+.include "/pdk/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice"
+.subckt counter clk rst_n en count[3] count[2] count[1] count[0]
+Xinst0 count[0] en VGND VNB VPB VPWR yosys_n9 sky130_fd_sc_hd__nand2_1
+Xinst1 count[0] en VGND VNB VPB VPWR yosys_n10 sky130_fd_sc_hd__xor2_1
+Xinst2 count[1] yosys_n9 VGND VNB VPB VPWR yosys_n11 sky130_fd_sc_hd__xnor2_1
+Xinst3 count[0] count[1] count[2] en VGND VNB VPB VPWR yosys_n12 sky130_fd_sc_hd__nand4_1
+Xinst4 count[0] count[1] en count[2] VGND VNB VPB VPWR yosys_n13 sky130_fd_sc_hd__a31oi_1
+Xinst5 yosys_n12 yosys_n13 VGND VNB VPB VPWR yosys_n14 sky130_fd_sc_hd__lpflow_isobufsrc_1
+Xinst6 count[3] yosys_n12 VGND VNB VPB VPWR yosys_n15 sky130_fd_sc_hd__xnor2_1
+Xinst7 clk yosys_n10 rst_n VGND VNB VPB VPWR count[0] sky130_fd_sc_hd__dfrtp_1
+Xinst8 clk yosys_n11 rst_n VGND VNB VPB VPWR count[1] sky130_fd_sc_hd__dfrtp_1
+Xinst9 clk yosys_n14 rst_n VGND VNB VPB VPWR count[2] sky130_fd_sc_hd__dfrtp_1
+Xinst10 clk yosys_n15 rst_n VGND VNB VPB VPWR count[3] sky130_fd_sc_hd__dfrtp_1
+.ends

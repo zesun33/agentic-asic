@@ -3,7 +3,10 @@
 import json
 import os
 import subprocess
-import sys
+import signal
+import time
+from collections import deque
+from queue import Empty, Queue
 import threading
 from typing import Any, Dict, List, Optional
 from agentic_asic import __version__
@@ -21,7 +24,9 @@ class MCPClientSession:
     ):
         self.command = command
         self.cwd = cwd
-        self.env = env or os.environ.copy()
+        self.env = os.environ.copy() if env is None else env
+        self._lines = Queue()
+        self._errors = deque(maxlen=20)
         self.timeout = timeout
         self.proc: Optional[subprocess.Popen] = None
         self._msg_id = 0
@@ -39,8 +44,30 @@ class MCPClientSession:
             stderr=subprocess.PIPE,
             text=True,
             bufsize=1,
+            errors="replace",
+            start_new_session=(os.name == "posix"),
         )
-        self._initialize()
+
+        def read_stdout(stream):
+            try:
+                for line in stream:
+                    self._lines.put(line)
+            finally:
+                self._lines.put(None)
+
+        self._readers = [
+            threading.Thread(target=read_stdout, args=(self.proc.stdout,), daemon=True),
+            threading.Thread(
+                target=self._errors.extend, args=(self.proc.stderr,), daemon=True
+            ),
+        ]
+        for reader in self._readers:
+            reader.start()
+        try:
+            self._initialize()
+        except BaseException:
+            self.close()
+            raise
 
     def _initialize(self) -> None:
         init_req = {
@@ -87,13 +114,25 @@ class MCPClientSession:
         self.proc.stdin.write(line)
         self.proc.stdin.flush()
 
+        tool_budget = payload.get("params", {}).get("arguments", {}).get("timeout_ms")
+        budget = (
+            max(self.timeout, tool_budget / 1000 + 10) if tool_budget else self.timeout
+        )
+        deadline = time.monotonic() + budget
         while True:
-            out_line = self.proc.stdout.readline()
+            try:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise Empty
+                out_line = self._lines.get(timeout=remaining)
+            except Empty:
+                self.close()
+                raise TimeoutError(
+                    f"MCP {payload['method']} exceeded {budget}s"
+                ) from None
             if not out_line:
                 # Process exited or stdout closed
-                stderr_output = ""
-                if self.proc.stderr:
-                    stderr_output = self.proc.stderr.read()
+                stderr_output = "".join(self._errors)[-4096:]
                 raise RuntimeError(
                     f"MCP process terminated unexpectedly while awaiting response to id={target_id}. "
                     f"Stderr: {stderr_output.strip()}"
@@ -134,7 +173,12 @@ class MCPClientSession:
             },
         }
         resp = self._send_request(req)
-        content_list = resp.get("result", {}).get("content", [])
+        result = resp.get("result", {})
+        if result.get("isError"):
+            raise RuntimeError(
+                f"{name} returned an MCP error: {str(result.get('content'))[:1024]}"
+            )
+        content_list = result.get("content", [])
         if not content_list:
             return {}
 
@@ -147,26 +191,32 @@ class MCPClientSession:
 
     def close(self) -> None:
         """Gracefully terminate the MCP session."""
-        if self.proc:
+        proc, self.proc = self.proc, None
+        if proc is None:
+            return
+        try:
+            proc.stdin.close()
+        except BrokenPipeError:
+            pass
+        if proc.poll() is None:
             try:
-                if self.proc.stdin:
-                    self.proc.stdin.close()
-                self.proc.terminate()
-                self.proc.wait(timeout=2.0)
-            except Exception:
-                try:
-                    self.proc.kill()
-                except Exception:
-                    pass
-            finally:
-                try:
-                    if self.proc.stdout:
-                        self.proc.stdout.close()
-                    if self.proc.stderr:
-                        self.proc.stderr.close()
-                except Exception:
-                    pass
-                self.proc = None
+                if os.name == "posix":
+                    os.killpg(proc.pid, signal.SIGTERM)
+                else:
+                    proc.terminate()
+                proc.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                if os.name == "posix":
+                    os.killpg(proc.pid, signal.SIGKILL)
+                else:
+                    proc.kill()
+            except ProcessLookupError:
+                pass
+        proc.wait()
+        for reader in self._readers:
+            reader.join(timeout=1)
+        proc.stdout.close()
+        proc.stderr.close()
 
 
 class MCPServerLocator:
@@ -188,14 +238,16 @@ class MCPServerLocator:
         repo_name = cls.SERVERS.get(server_key, server_key)
         env_var = f"MCP_{server_key.upper()}_PATH"
         if env_var in os.environ:
-            return ["node", os.environ[env_var]]
+            path = os.path.abspath(os.environ[env_var])
+            return ["node", path] if os.path.isfile(path) else None
+        if os.environ.get("ASIC_EXPLICIT_SERVERS") == "1":
+            return None
 
         # Check sibling directories relative to current repo or script
         script_dir = os.path.dirname(os.path.abspath(__file__))
         candidates = [
             os.path.join(script_dir, "..", "..", "..", repo_name, "dist", "index.js"),
             os.path.join(os.getcwd(), "..", repo_name, "dist", "index.js"),
-            os.path.join("/data/mxm6982/projects/personal-projects", repo_name, "dist", "index.js"),
         ]
         for c in candidates:
             abs_c = os.path.abspath(c)

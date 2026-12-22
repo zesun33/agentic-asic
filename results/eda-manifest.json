@@ -1,0 +1,348 @@
+{
+  "success": true,
+  "repos": {
+    "mcp-rtl-review": {
+      "head": "ce5eaac7befabdab4cecd9b91d09f4b67807318c",
+      "tree_sha256": "bf56a02effd26f35622fa384bfb4b910e923fb68632ec27a93ffdb58c33ae06f",
+      "version": "0.2.2",
+      "unit": 34,
+      "live": 15,
+      "tar_sha256": "b4aab1bfdb9184aa06068123625e2a5f6e05dbb20e6930e8e74c9aed8dd6c0ec"
+    },
+    "mcp-verilog": {
+      "head": "75c5300e12e2eb4e6109472896a719bb79a23fe3",
+      "tree_sha256": "e78bfe6617e32baf9b85ce39fdbb1550a87d6aa120636752baa233e9b4cf3f8e",
+      "version": "0.2.1",
+      "unit": 13,
+      "live": 14,
+      "tar_sha256": "391a8b73d25b7d928f114699ec61b1d156917a7211887fd5060f1ab024406de5"
+    },
+    "mcp-cocotb": {
+      "head": "f761a6e059749f36f76648f545bcfb1e80691544",
+      "tree_sha256": "8174c75d33e2ef62a342ff404f6174d654c41e8136d20be4e3f7353129bdcd25",
+      "version": "0.2.2",
+      "unit": 8,
+      "live": 9,
+      "tar_sha256": "6f3faba6ba3a15eb7cd1868dd1fb636c40938aae74935512d4461da28c3a68c4"
+    },
+    "mcp-yosys": {
+      "head": "53c85ecbdc6b93675bad5210723b558c0450bb82",
+      "tree_sha256": "6fee7a57cc0d59afc8033384b0646804543257de4e7b6dfaba6df1c227ee927c",
+      "version": "0.2.1",
+      "unit": 16,
+      "live": 14,
+      "tar_sha256": "6433f12cd93230db52c9448715c40328d329a98ed17210dcbf03460b0c46d236"
+    },
+    "mcp-formal": {
+      "head": "f49ea1c626844271f63d6776813638de81da5711",
+      "tree_sha256": "191d5223cefeef5f97659eda94868fc8fbfb9d9fb1e8ceb49cf051d1bea0ab5a",
+      "version": "0.1.1",
+      "unit": 5,
+      "live": 10,
+      "tar_sha256": "e8cb6057bd4ba55a967e331d3ba29aedc16cc1cf25c547e5e6ba0674c702f193"
+    },
+    "mcp-fpga": {
+      "head": "3c2b95871b479a49ff2faa1120693fa186d126f2",
+      "tree_sha256": "a5bb2de6f54ee2365fff9df2a802b8ac51390d87eef15f6278ec8f6a0f5d42d5",
+      "version": "0.1.2",
+      "unit": 7,
+      "live": 5,
+      "tar_sha256": "2eb287f5c67af013dcddd1ca00842276017900964db4ff109592d6b493cb0c8b"
+    },
+    "mcp-spice": {
+      "head": "86a4cdfa413cf83a1c131b631d19cab0204e74fa",
+      "tree_sha256": "5ef9bcf00a397fc08b7b6183c70af216ab4a0bab238a89dc9408f709cef71e14",
+      "version": "0.1.1",
+      "unit": 4,
+      "live": 4,
+      "tar_sha256": "a415308fecd5cf04dcf89478b3a17402d7015c2e02ba5f53ac1d5378a5ed6b00"
+    },
+    "mcp-openroad": {
+      "head": "2236b7657f917496ef1d86e7294f79c739353b06",
+      "tree_sha256": "29d3f0dcc003df3361a3b1aa78f3dd036626ebfba093a0062d99b1a95e938b10",
+      "version": "0.2.4",
+      "unit": 25,
+      "live": 14,
+      "tar_sha256": "389236e0e334ee000b089607735d0eb1d24e1abd3a439eac4b307d6fad912181"
+    },
+    "mcp-gds": {
+      "head": "5fff7e9602b637f7131cf54b693fc903591e1717",
+      "tree_sha256": "82b17b6b7c87e9ea7cee68ec3e6f15ad044c192fb472110449c999147b54e2bc",
+      "version": "0.1.2",
+      "unit": 8,
+      "live": 14,
+      "tar_sha256": "cdaaa02af67fa84a707d25c2791d6bc256965472b8ea33e49cf316d11583d804"
+    },
+    "agentic-asic": {
+      "head": "60a2d906cdc4bfe30e491f8d9cdf18f76faf6baa",
+      "tree_sha256": "4e79a3399294802418c322598541372f2d71d1729f6c3a8d5c48b9eaaf0e1c52"
+    }
+  },
+  "pdk": "open_pdks c6d73a35f524070e85faff4a6a9eef49553ebc2b",
+  "node": "v22.17.0",
+  "npm": "11.16.0",
+  "images": {
+    "ghcr.io/zesun33/verilog:v0.2.0": "sha256:6e3b2f94efbd81b02b24ba9d0fbb2fd5c58c3573aa6bca34c255166d310f2020 d2599314f6d92830c568ea595b9776d1410095feecf67eec307822a9d3734331",
+    "ghcr.io/zesun33/asic:v0.2.0": "sha256:93ea99cf4a268980ec4eb3027ce939852cafd3c8c8cbf961b1ba6e74797dc9c0 ddcdbfb8abc3cf2d866da4697582496f7b781aa1fbb5a58e2992d852f6909eef",
+    "ghcr.io/zesun33/fpga:v0.2.0": "sha256:6047afd787bdc0ed3338384e8bc3345c87d013f6c58a8ecd4f89d379911aecd3 a154807037bd8ea18a5bf2cea228f026e59560174812d8a2c7ae729eafb7dc23",
+    "ghcr.io/zesun33/spice:latest": "sha256:a181a228c85b512ece3bbd6902967c2a24d3813c2de29aa100cacdfae84e4a09 b9213e2739081840fae24806fbb5ca6f7d5f42a99cc4dd6c379cdcb4db69ed33"
+  },
+  "source": {
+    "review": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/verilog:v0.2.0",
+      "verilatorVersion": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260907",
+      "rulesSupported": [
+        "SEQ_BLOCKING_ASSIGN",
+        "COMB_NONBLOCKING_ASSIGN",
+        "RESET_POLARITY_MISMATCH",
+        "WIDTH_MISMATCH",
+        "UNSIGNED_COMPARISON",
+        "UNDRIVEN_NET",
+        "COMBINATIONAL_LOOP",
+        "UNUSED_SIGNAL",
+        "MISSING_RESET",
+        "LATCH_RISK",
+        "MULTIPLE_DRIVERS",
+        "CASE_DEFAULT_MISSING",
+        "INITIAL_BLOCK_SYNTH"
+      ]
+    },
+    "verilog": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/verilog:v0.2.0",
+      "tools": [
+        {
+          "name": "iverilog",
+          "available": true,
+          "version": "Icarus Verilog version 12.0 (stable) ()"
+        },
+        {
+          "name": "verilator",
+          "available": true,
+          "version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260907"
+        },
+        {
+          "name": "verible-verilog-lint",
+          "available": true,
+          "version": "Version\tv0.0-4080-ga0a8d8eb"
+        },
+        {
+          "name": "sv2v",
+          "available": true,
+          "version": "sv2v v0.0.13"
+        }
+      ]
+    },
+    "cocotb": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/verilog:v0.2.0",
+      "cocotbVersion": "2.1.0",
+      "pythonVersion": "Python 3.12.3",
+      "simulator": "iverilog (Icarus Verilog)",
+      "verilator": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260907"
+    },
+    "yosys": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/asic:v0.2.0",
+      "yosysVersion": "Yosys 0.38+92 (git sha1 84116c9a3, x86_64-conda-linux-gnu-cc 11.2.0 -fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -fdebug-prefix-map=/root/conda-eda/conda-eda/workdir/conda-env/conda-bld/yosys_1708682838165/work=/usr/local/src/conda/yosys-0.38_93_g84116c9a3 -fdebug-prefix-map=/opt/conda/envs/openroad-env=/usr/local/src/conda-prefix -fPIC -Os -fno-merge-constants)",
+      "availableTargets": [
+        "generic",
+        "ice40",
+        "xilinx",
+        "intel",
+        "sky130",
+        "nangate45"
+      ]
+    },
+    "formal": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/asic:v0.2.0",
+      "sbyVersion": "usage: sby [options] [<jobname>.sby [tasknames] | <dirname>]",
+      "solvers": [
+        "z3 (Z3 version 5.1.0 - 64 bit)"
+      ],
+      "engines": [
+        "smtbmc_z3"
+      ]
+    },
+    "fpga": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/fpga:v0.2.0",
+      "versions": {
+        "yosys": "Yosys 0.38+92 (git sha1 84116c9a3, x86_64-conda-linux-gnu-cc 11.2.0 -fvisibility-inlines-hidden -fmessage-length=0 -marc",
+        "nextpnr-ice40": "present",
+        "nextpnr-ecp5": "present",
+        "icepack": "present",
+        "ecppack": "present",
+        "iceprog": "present",
+        "openFPGALoader": "present"
+      }
+    },
+    "spice": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/spice:latest",
+      "ngspiceVersion": "** ngspice-42 : Circuit level simulation program"
+    },
+    "openroad": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/asic:v0.2.0",
+      "openroadVersion": "2.0-12381-g01bba3695",
+      "staVersion": "2.5.0",
+      "platforms": [
+        "nangate45",
+        "sky130"
+      ]
+    },
+    "gds": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/asic:v0.2.0",
+      "klayoutVersion": "KLayout 0.28.16",
+      "magicVersion": "Magic 8.3 revision 486 - Compiled on Sun Jul 14 12:35:56 UTC 2024.",
+      "netgenVersion": "Netgen 1.5.133 compiled on Thu Dec  1 22:32:11 UTC 2022"
+    }
+  },
+  "source_asic_tests": [
+    46,
+    11
+  ],
+  "packed": {
+    "review": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/verilog:v0.2.0",
+      "verilatorVersion": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260907",
+      "rulesSupported": [
+        "SEQ_BLOCKING_ASSIGN",
+        "COMB_NONBLOCKING_ASSIGN",
+        "RESET_POLARITY_MISMATCH",
+        "WIDTH_MISMATCH",
+        "UNSIGNED_COMPARISON",
+        "UNDRIVEN_NET",
+        "COMBINATIONAL_LOOP",
+        "UNUSED_SIGNAL",
+        "MISSING_RESET",
+        "LATCH_RISK",
+        "MULTIPLE_DRIVERS",
+        "CASE_DEFAULT_MISSING",
+        "INITIAL_BLOCK_SYNTH"
+      ]
+    },
+    "verilog": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/verilog:v0.2.0",
+      "tools": [
+        {
+          "name": "iverilog",
+          "available": true,
+          "version": "Icarus Verilog version 12.0 (stable) ()"
+        },
+        {
+          "name": "verilator",
+          "available": true,
+          "version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260907"
+        },
+        {
+          "name": "verible-verilog-lint",
+          "available": true,
+          "version": "Version\tv0.0-4080-ga0a8d8eb"
+        },
+        {
+          "name": "sv2v",
+          "available": true,
+          "version": "sv2v v0.0.13"
+        }
+      ]
+    },
+    "cocotb": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/verilog:v0.2.0",
+      "cocotbVersion": "2.1.0",
+      "pythonVersion": "Python 3.12.3",
+      "simulator": "iverilog (Icarus Verilog)",
+      "verilator": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260907"
+    },
+    "yosys": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/asic:v0.2.0",
+      "yosysVersion": "Yosys 0.38+92 (git sha1 84116c9a3, x86_64-conda-linux-gnu-cc 11.2.0 -fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -fdebug-prefix-map=/root/conda-eda/conda-eda/workdir/conda-env/conda-bld/yosys_1708682838165/work=/usr/local/src/conda/yosys-0.38_93_g84116c9a3 -fdebug-prefix-map=/opt/conda/envs/openroad-env=/usr/local/src/conda-prefix -fPIC -Os -fno-merge-constants)",
+      "availableTargets": [
+        "generic",
+        "ice40",
+        "xilinx",
+        "intel",
+        "sky130",
+        "nangate45"
+      ]
+    },
+    "formal": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/asic:v0.2.0",
+      "sbyVersion": "usage: sby [options] [<jobname>.sby [tasknames] | <dirname>]",
+      "solvers": [
+        "z3 (Z3 version 5.1.0 - 64 bit)"
+      ],
+      "engines": [
+        "smtbmc_z3"
+      ]
+    },
+    "fpga": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/fpga:v0.2.0",
+      "versions": {
+        "yosys": "Yosys 0.38+92 (git sha1 84116c9a3, x86_64-conda-linux-gnu-cc 11.2.0 -fvisibility-inlines-hidden -fmessage-length=0 -marc",
+        "nextpnr-ice40": "present",
+        "nextpnr-ecp5": "present",
+        "icepack": "present",
+        "ecppack": "present",
+        "iceprog": "present",
+        "openFPGALoader": "present"
+      }
+    },
+    "spice": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/spice:latest",
+      "ngspiceVersion": "** ngspice-42 : Circuit level simulation program"
+    },
+    "openroad": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/asic:v0.2.0",
+      "openroadVersion": "2.0-12381-g01bba3695",
+      "staVersion": "2.5.0",
+      "platforms": [
+        "nangate45",
+        "sky130"
+      ]
+    },
+    "gds": {
+      "runtime": "podman",
+      "image": "ghcr.io/zesun33/asic:v0.2.0",
+      "klayoutVersion": "KLayout 0.28.16",
+      "magicVersion": "Magic 8.3 revision 486 - Compiled on Sun Jul 14 12:35:56 UTC 2024.",
+      "netgenVersion": "Netgen 1.5.133 compiled on Thu Dec  1 22:32:11 UTC 2022"
+    }
+  },
+  "packed_asic_tests": [
+    46,
+    11
+  ],
+  "final_python_verification": {
+    "suites": [
+      "unit",
+      "live"
+    ],
+    "test_counts": {
+      "source": [
+        48,
+        11
+      ],
+      "packed": [
+        48,
+        11
+      ]
+    },
+    "wheel": "agentic_asic-0.2.1-py3-none-any.whl",
+    "sha256": "eb120d9bd7b71d26d2dc478443f55308e5a5accb218702373f193896d4eea67b",
+    "installed_demo": "PASS",
+    "snapshot": "3f48adef8ce9e3d46225cad368d0a52e933f360632422ab665a70075beb89cb2"
+  }
+}

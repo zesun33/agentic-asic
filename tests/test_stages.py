@@ -31,22 +31,33 @@ class StubSession:
 
 class TestFormalStage(unittest.TestCase):
     def test_proven_passes(self):
-        sess = StubSession({
-            "formal_prove": {"success": True, "verdict": "PROVEN", "failedAssertions": []},
-        })
-        res = run_formal_stage(["a.v"], "top", session=sess)
+        sess = StubSession(
+            {
+                "formal_prove": {
+                    "success": True,
+                    "verdict": "PROVEN",
+                    "mode": "prove",
+                    "failedAssertions": [],
+                },
+            }
+        )
+        res = run_formal_stage(["a.v"], "top", mode="prove", session=sess)
         self.assertTrue(res.passed)
         self.assertEqual(res.verdict, "PROVEN")
         self.assertEqual(sess.calls[0][0], "formal_prove")
 
     def test_failed_blocks_with_diagnostics(self):
-        sess = StubSession({
-            "formal_prove": {
-                "success": True,
-                "verdict": "FAILED",
-                "failedAssertions": [{"name": "top.$assert$a", "location": "a.v:3", "step": 1}],
-            },
-        })
+        sess = StubSession(
+            {
+                "formal_prove": {
+                    "success": True,
+                    "verdict": "FAILED",
+                    "failedAssertions": [
+                        {"name": "top.$assert$a", "location": "a.v:3", "step": 1}
+                    ],
+                },
+            }
+        )
         res = run_formal_stage(["a.v"], "top", session=sess)
         self.assertFalse(res.passed)
         self.assertEqual(res.verdict, "FAILED")
@@ -65,13 +76,19 @@ class TestFormalStage(unittest.TestCase):
             mcp_client.MCPServerLocator.resolve = orig
 
     def test_detect_assertions(self):
-        d = tempfile.mkdtemp(prefix="formal_detect_")
+        workspace = tempfile.TemporaryDirectory(prefix="formal_detect_")
+        self.addCleanup(workspace.cleanup)
+        d = workspace.name
         clean = os.path.join(d, "clean.v")
         with open(clean, "w") as f:
-            f.write("module c(input clk, output reg q);\nalways @(posedge clk) q <= 1'b0;\nendmodule\n")
+            f.write(
+                "module c(input clk, output reg q);\nalways @(posedge clk) q <= 1'b0;\nendmodule\n"
+            )
         prop = os.path.join(d, "prop.sv")
         with open(prop, "w") as f:
-            f.write("module p(input clk, input [3:0] c);\nalways @(posedge clk) assert (c < 16);\nendmodule\n")
+            f.write(
+                "module p(input clk, input [3:0] c);\nalways @(posedge clk) assert (c < 16);\nendmodule\n"
+            )
         tb = os.path.join(d, "stim_tb.v")
         with open(tb, "w") as f:
             f.write("module t; initial begin $assertkill(0); $finish; end endmodule\n")
@@ -82,57 +99,88 @@ class TestFormalStage(unittest.TestCase):
 
 
 class TestSignoffStage(unittest.TestCase):
-    def test_pass_reports_drc_findings_as_diagnostics(self):
-        sess = StubSession({
-            "gds_stream_out": {"success": True, "gdsFile": "top.gds", "cellsWritten": 14},
-            "drc_klayout": {
-                "success": True,
-                "violations": [{"rule": "W_31/0", "count": 2}],
-                "totalViolations": 2,
-                "clean": False,
-            },
-        })
+    def test_drc_findings_block_pass(self):
+        sess = StubSession(
+            {
+                "gds_stream_out": {
+                    "success": True,
+                    "gdsFile": "top.gds",
+                    "cellsWritten": 14,
+                    "geometry": "merged",
+                    "topCell": "top",
+                },
+                "drc_klayout": {
+                    "success": True,
+                    "violations": [{"rule": "W_31/0", "count": 2}],
+                    "totalViolations": 2,
+                    "clean": False,
+                },
+            }
+        )
         res = run_signoff_stage("top_routed.def", "top", session=sess)
-        self.assertTrue(res.passed)
+        self.assertFalse(res.passed)
         self.assertEqual(res.gds_file, "top.gds")
         self.assertEqual(res.drc_violations, 2)
         self.assertFalse(res.drc_clean)
         self.assertTrue(any("W_31/0" in d for d in res.diagnostics))
 
-    def test_informational_li6_does_not_count_as_actionable_drc(self):
-        sess = StubSession({
-            "gds_stream_out": {"success": True, "gdsFile": "top.gds", "cellsWritten": 14},
-            "drc_klayout": {
-                "success": True,
-                "violations": [],
-                "informational": [{"rule": "li.6", "count": 91}],
-                "totalViolations": 0,
-                "informationalCount": 91,
-                "clean": True,
-            },
-        })
+    def test_li6_requires_review(self):
+        sess = StubSession(
+            {
+                "gds_stream_out": {
+                    "success": True,
+                    "gdsFile": "top.gds",
+                    "cellsWritten": 14,
+                    "geometry": "merged",
+                    "topCell": "top",
+                },
+                "drc_klayout": {
+                    "success": True,
+                    "violations": [],
+                    "informational": [{"rule": "li.6", "count": 91}],
+                    "totalViolations": 0,
+                    "informationalCount": 91,
+                    "clean": True,
+                },
+            }
+        )
         res = run_signoff_stage("top_routed.def", "top", session=sess)
-        self.assertTrue(res.passed)
+        self.assertFalse(res.passed)
         self.assertEqual(res.drc_violations, 0)
-        self.assertTrue(res.drc_clean)
+        self.assertFalse(res.drc_clean)
         self.assertEqual(res.drc_informational, 91)
         self.assertTrue(any("informational" in d.lower() for d in res.diagnostics))
 
     def test_stream_failure_fails_stage(self):
-        sess = StubSession({
-            "gds_stream_out": {"success": False, "errors": ["no DEF"]},
-        })
+        sess = StubSession(
+            {
+                "gds_stream_out": {"success": False, "errors": ["no DEF"]},
+            }
+        )
         res = run_signoff_stage("missing.def", "top", session=sess)
         self.assertFalse(res.passed)
         self.assertIn("stream-out", res.error_message)
 
     def test_pdk_forwarded_to_drc_only_when_given(self):
-        sess = StubSession({
-            "gds_stream_out": {"success": True, "gdsFile": "top.gds", "cellsWritten": 14},
-            "drc_klayout": {"success": True, "violations": [], "totalViolations": 0, "clean": True},
-        })
+        sess = StubSession(
+            {
+                "gds_stream_out": {
+                    "success": True,
+                    "gdsFile": "top.gds",
+                    "cellsWritten": 14,
+                    "geometry": "merged",
+                    "topCell": "top",
+                },
+                "drc_klayout": {
+                    "success": True,
+                    "violations": [],
+                    "totalViolations": 0,
+                    "clean": True,
+                },
+            }
+        )
         res = run_signoff_stage("top_routed.def", "top", pdk="sky130A", session=sess)
-        self.assertTrue(res.passed)
+        self.assertFalse(res.passed)
         drc_calls = [c for c in sess.calls if c[0] == "drc_klayout"]
         self.assertEqual(len(drc_calls), 1)
         self.assertEqual(drc_calls[0][1].get("pdk"), "sky130A")
@@ -140,22 +188,65 @@ class TestSignoffStage(unittest.TestCase):
         self.assertEqual(len(stream_calls), 1)
         self.assertEqual(stream_calls[0][1].get("pdk"), "sky130A")
 
-        sess2 = StubSession({
-            "gds_stream_out": {"success": True, "gdsFile": "top.gds", "cellsWritten": 14},
-            "drc_klayout": {"success": True, "violations": [], "totalViolations": 0, "clean": True},
-        })
+        sess2 = StubSession(
+            {
+                "gds_stream_out": {
+                    "success": True,
+                    "gdsFile": "top.gds",
+                    "cellsWritten": 14,
+                    "geometry": "merged",
+                    "topCell": "top",
+                },
+                "drc_klayout": {
+                    "success": True,
+                    "violations": [],
+                    "totalViolations": 0,
+                    "clean": True,
+                },
+            }
+        )
         run_signoff_stage("top_routed.def", "top", session=sess2)
         drc_calls2 = [c for c in sess2.calls if c[0] == "drc_klayout"]
         self.assertNotIn("pdk", drc_calls2[0][1])
 
     def test_extract_lvs_wiring_reports_match(self):
-        sess = StubSession({
-            "gds_stream_out": {"success": True, "gdsFile": "top.gds", "cellsWritten": 14},
-            "drc_klayout": {"success": True, "violations": [], "totalViolations": 0, "clean": True},
-            "extract_magic": {"success": True, "spiceFile": "top_layout.spice"},
-            "lvs_netgen": {"success": True, "match": True},
-        })
-        res = run_signoff_stage("top_routed.def", "top", netlist_file="top_synth.v", pdk="sky130A", session=sess)
+        sess = StubSession(
+            {
+                "gds_stream_out": {
+                    "success": True,
+                    "gdsFile": "top.gds",
+                    "cellsWritten": 14,
+                    "geometry": "merged",
+                    "topCell": "top",
+                },
+                "drc_klayout": {
+                    "success": True,
+                    "violations": [],
+                    "totalViolations": 0,
+                    "clean": True,
+                },
+                "extract_magic": {"success": True, "spiceFile": "top_layout.spice"},
+                "lvs_netgen": {
+                    "success": True,
+                    "topVerified": True,
+                    "logFile": "a.log",
+                    "stdoutFile": "a.out",
+                    "jsonFile": "a.json",
+                    "deviceCount1": 2,
+                    "deviceCount2": 2,
+                    "netCount1": 4,
+                    "netCount2": 4,
+                    "match": True,
+                },
+            }
+        )
+        res = run_signoff_stage(
+            "top_routed.def",
+            "top",
+            netlist_file="top_synth.v",
+            pdk="sky130A",
+            session=sess,
+        )
         self.assertTrue(res.passed)
         self.assertTrue(res.lvs_match)
         self.assertEqual(res.layout_spice, "top_layout.spice")
@@ -167,53 +258,116 @@ class TestSignoffStage(unittest.TestCase):
         self.assertEqual(ext_calls[0][1].get("cell"), "top")
 
     def test_lvs_skipped_without_pdk(self):
-        sess = StubSession({
-            "gds_stream_out": {"success": True, "gdsFile": "top.gds", "cellsWritten": 14},
-            "drc_klayout": {"success": True, "violations": [], "totalViolations": 0, "clean": True},
-        })
-        res = run_signoff_stage("top_routed.def", "top", netlist_file="top_synth.v", session=sess)
+        sess = StubSession(
+            {
+                "gds_stream_out": {
+                    "success": True,
+                    "gdsFile": "top.gds",
+                    "cellsWritten": 14,
+                    "geometry": "merged",
+                    "topCell": "top",
+                },
+                "drc_klayout": {
+                    "success": True,
+                    "violations": [],
+                    "totalViolations": 0,
+                    "clean": True,
+                },
+            }
+        )
+        res = run_signoff_stage(
+            "top_routed.def", "top", netlist_file="top_synth.v", session=sess
+        )
         self.assertTrue(res.passed)
         self.assertIsNone(res.lvs_match)
         tools_called = [c[0] for c in sess.calls]
         self.assertNotIn("extract_magic", tools_called)
         self.assertTrue(any("LVS skipped" in d for d in res.diagnostics))
 
-    def test_lvs_mismatch_does_not_fail_stage_yet(self):
-        sess = StubSession({
-            "gds_stream_out": {"success": True, "gdsFile": "top.gds", "cellsWritten": 14},
-            "drc_klayout": {"success": True, "violations": [], "totalViolations": 0, "clean": True},
-            "extract_magic": {"success": True, "spiceFile": "top_layout.spice"},
-            "lvs_netgen": {"success": True, "match": False},
-        })
-        res = run_signoff_stage("top_routed.def", "top", netlist_file="top_synth.v", pdk="sky130A", session=sess)
-        self.assertTrue(res.passed)
+    def test_lvs_mismatch_blocks_pass(self):
+        sess = StubSession(
+            {
+                "gds_stream_out": {
+                    "success": True,
+                    "gdsFile": "top.gds",
+                    "cellsWritten": 14,
+                    "geometry": "merged",
+                    "topCell": "top",
+                },
+                "drc_klayout": {
+                    "success": True,
+                    "violations": [],
+                    "totalViolations": 0,
+                    "clean": True,
+                },
+                "extract_magic": {"success": True, "spiceFile": "top_layout.spice"},
+                "lvs_netgen": {
+                    "success": True,
+                    "topVerified": True,
+                    "logFile": "a.log",
+                    "stdoutFile": "a.out",
+                    "jsonFile": "a.json",
+                    "deviceCount1": 2,
+                    "deviceCount2": 2,
+                    "netCount1": 4,
+                    "netCount2": 4,
+                    "match": False,
+                },
+            }
+        )
+        res = run_signoff_stage(
+            "top_routed.def",
+            "top",
+            netlist_file="top_synth.v",
+            pdk="sky130A",
+            session=sess,
+        )
+        self.assertFalse(res.passed)
         self.assertFalse(res.lvs_match)
 
 
 class TestFpgaFlow(unittest.TestCase):
     def test_full_chain_to_bitstream(self):
-        sess = StubSession({
-            "fpga_synth": {"success": True, "jsonNetlist": "b.json", "cellCount": 30},
-            "fpga_place_route": {
-                "success": True,
-                "outputFile": "b.asc",
-                "utilization": {"ICESTORM_LC": {"available": 7680, "used": 28}},
-                "fmax": {"clk": {"achievedMhz": 150.0}},
-            },
-            "fpga_bitstream": {"success": True, "bitstreamFile": "b.bin", "bytes": 1000},
-            "fpga_program": {"success": True, "programmer": "iceprog", "flashed": False},
-        })
+        sess = StubSession(
+            {
+                "fpga_synth": {
+                    "success": True,
+                    "jsonNetlist": "b.json",
+                    "cellCount": 30,
+                },
+                "fpga_place_route": {
+                    "success": True,
+                    "outputFile": "b.asc",
+                    "utilization": {"ICESTORM_LC": {"available": 7680, "used": 28}},
+                    "fmax": {"clk": {"achievedMhz": 150.0}},
+                },
+                "fpga_bitstream": {
+                    "success": True,
+                    "bitstreamFile": "b.bin",
+                    "bytes": 1000,
+                },
+                "fpga_program": {
+                    "success": True,
+                    "programmer": "iceprog",
+                    "flashed": False,
+                },
+            }
+        )
         res = run_fpga_flow(["b.v"], "blink", board="icebreaker", session=sess)
         self.assertTrue(res.passed)
         self.assertEqual(res.bitstream_file, "b.bin")
         self.assertEqual(res.fmax_mhz, 150.0)
-        self.assertEqual([c[0] for c in sess.calls],
-                         ["fpga_synth", "fpga_place_route", "fpga_bitstream", "fpga_program"])
+        self.assertEqual(
+            [c[0] for c in sess.calls],
+            ["fpga_synth", "fpga_place_route", "fpga_bitstream", "fpga_program"],
+        )
 
     def test_synth_failure_short_circuits(self):
-        sess = StubSession({
-            "fpga_synth": {"success": False, "errors": ["boom"]},
-        })
+        sess = StubSession(
+            {
+                "fpga_synth": {"success": False, "errors": ["boom"]},
+            }
+        )
         res = run_fpga_flow(["b.v"], "blink", session=sess)
         self.assertFalse(res.passed)
         self.assertEqual(len(sess.calls), 1)
@@ -221,6 +375,7 @@ class TestFpgaFlow(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
 
 class TestSanitizeNondeterminism(unittest.TestCase):
     def test_strips_hashes_timings_and_cpu(self):
@@ -248,16 +403,39 @@ if __name__ == "__main__":
 
 class TestSynthSpiceExport(unittest.TestCase):
     def _sess(self):
-        return StubSession({
-            "yosys_check_latch": {"hasLatches": False, "latches": []},
-            "yosys_synthesize": {"success": True, "cellsByType": {"x": 1}, "cellCount": 1, "netlistPath": "top_synth.v"},
-            "yosys_write_spice": {"success": True, "spiceFile": "top_synth.spice", "cellCount": 1},
-        })
+        return StubSession(
+            {
+                "yosys_check_latch": {
+                    "success": True,
+                    "hasCombinationalLoops": False,
+                    "hasLatches": False,
+                    "latches": [],
+                },
+                "yosys_synthesize": {
+                    "success": True,
+                    "cellsByType": {"x": 1},
+                    "cellCount": 1,
+                    "netlistPath": "top_synth.v",
+                },
+                "yosys_write_spice": {
+                    "success": True,
+                    "spiceFile": "top_synth.spice",
+                    "validated": True,
+                    "cellCount": 1,
+                },
+            }
+        )
 
     def test_spice_export_called_when_requested(self):
         sess = self._sess()
-        res = run_synthesize_stage(["a.v"], "top", target="sky130", output_netlist="top_synth.v",
-                                   output_spice="top_synth.spice", session=sess)
+        res = run_synthesize_stage(
+            ["a.v"],
+            "top",
+            target="sky130",
+            output_netlist="top_synth.v",
+            output_spice="top_synth.spice",
+            session=sess,
+        )
         self.assertTrue(res.passed)
         self.assertEqual(res.spice_file, "top_synth.spice")
         tools = [c[0] for c in sess.calls]
@@ -265,7 +443,13 @@ class TestSynthSpiceExport(unittest.TestCase):
 
     def test_no_spice_call_without_output_spice(self):
         sess = self._sess()
-        res = run_synthesize_stage(["a.v"], "top", target="nangate45", output_netlist="top_synth.v", session=sess)
+        res = run_synthesize_stage(
+            ["a.v"],
+            "top",
+            target="nangate45",
+            output_netlist="top_synth.v",
+            session=sess,
+        )
         self.assertTrue(res.passed)
         self.assertIsNone(res.spice_file)
         tools = [c[0] for c in sess.calls]
@@ -274,10 +458,32 @@ class TestSynthSpiceExport(unittest.TestCase):
 
 class TestPnrDetailRoute(unittest.TestCase):
     def test_detail_route_and_platform_forwarded(self):
-        sess = StubSession({
-            "openroad_pnr": {"success": True, "timing": {"wns": 0.1, "tns": 0.0, "timingMet": True}, "defFile": "top_routed.def"},
-        })
-        res = run_pnr_stage("top_synth.v", "top", platform="sky130", detail_route=True, session=sess)
+        sess = StubSession(
+            {
+                "openroad_pnr": {
+                    "success": True,
+                    "timing": {
+                        "wns": 0.1,
+                        "tns": 0.0,
+                        "timingMet": True,
+                        "valid": True,
+                        "clockCount": 1,
+                        "clockPeriod": 2.0,
+                        "constrainedPaths": 5,
+                        "holdSlack": 0.1,
+                        "setupSlack": 0.1,
+                        "parasitics": "extracted",
+                    },
+                    "routeViolations": 0,
+                    "spefFile": "top.spef",
+                    "routedWires": 6,
+                    "defFile": "top_routed.def",
+                },
+            }
+        )
+        res = run_pnr_stage(
+            "top_synth.v", "top", platform="sky130", detail_route=True, session=sess
+        )
         self.assertTrue(res.passed)
         self.assertEqual(res.platform, "sky130")
         pnr_calls = [c for c in sess.calls if c[0] == "openroad_pnr"]
@@ -286,23 +492,49 @@ class TestPnrDetailRoute(unittest.TestCase):
         self.assertTrue(pnr_calls[0][1].get("detail_route"))
 
     def test_pdn_forwarded(self):
-        sess = StubSession({
-            "openroad_pnr": {"success": True, "timing": {"wns": 0.1, "tns": 0.0, "timingMet": True}, "defFile": "top_routed.def"},
-        })
-        res = run_pnr_stage("top_synth.v", "top", platform="sky130", pdn=True, session=sess)
+        sess = StubSession(
+            {
+                "openroad_pnr": {
+                    "success": True,
+                    "timing": {
+                        "wns": 0.1,
+                        "tns": 0.0,
+                        "timingMet": True,
+                        "valid": True,
+                        "clockCount": 1,
+                        "clockPeriod": 2.0,
+                        "constrainedPaths": 5,
+                        "holdSlack": 0.1,
+                        "setupSlack": 0.1,
+                        "parasitics": "extracted",
+                    },
+                    "routeViolations": 0,
+                    "spefFile": "top.spef",
+                    "routedWires": 6,
+                    "defFile": "top_routed.def",
+                },
+            }
+        )
+        res = run_pnr_stage(
+            "top_synth.v", "top", platform="sky130", pdn=True, session=sess
+        )
         self.assertTrue(res.passed)
         pnr_calls = [c for c in sess.calls if c[0] == "openroad_pnr"]
         self.assertTrue(pnr_calls[0][1].get("pdn"))
 
     def test_cts_timeout_and_timed_out_forwarded(self):
-        sess = StubSession({
-            "openroad_pnr": {
-                "success": False,
-                "timedOut": True,
-                "errors": ["OpenROAD timed out after 5400000 ms (PNR_COMPLETE not reached)"],
-                "timing": {"wns": 0.0, "tns": 0.0, "timingMet": True},
-            },
-        })
+        sess = StubSession(
+            {
+                "openroad_pnr": {
+                    "success": False,
+                    "timedOut": True,
+                    "errors": [
+                        "OpenROAD timed out after 5400000 ms (PNR_COMPLETE not reached)"
+                    ],
+                    "timing": {"wns": 0.0, "tns": 0.0, "timingMet": True},
+                },
+            }
+        )
         res = run_pnr_stage(
             "top_synth.v",
             "top",
@@ -321,15 +553,19 @@ class TestPnrDetailRoute(unittest.TestCase):
         self.assertEqual(pnr_calls[0][1].get("timeout_ms"), 5400000)
 
     def test_zero_signal_wires_error_forwarded(self):
-        sess = StubSession({
-            "openroad_pnr": {
-                "success": False,
-                "errors": [
-                    "detailed_route wrote 0 signal wires (DRT-0073 pin-access or GRT produced no guides)"
-                ],
-                "timing": {"wns": -4.21, "tns": -10.0, "timingMet": False},
-            },
-        })
-        res = run_pnr_stage("top_synth.v", "top", platform="sky130", detail_route=True, session=sess)
+        sess = StubSession(
+            {
+                "openroad_pnr": {
+                    "success": False,
+                    "errors": [
+                        "detailed_route wrote 0 signal wires (DRT-0073 pin-access or GRT produced no guides)"
+                    ],
+                    "timing": {"wns": -4.21, "tns": -10.0, "timingMet": False},
+                },
+            }
+        )
+        res = run_pnr_stage(
+            "top_synth.v", "top", platform="sky130", detail_route=True, session=sess
+        )
         self.assertFalse(res.passed)
         self.assertIn("0 signal wires", res.error_message)

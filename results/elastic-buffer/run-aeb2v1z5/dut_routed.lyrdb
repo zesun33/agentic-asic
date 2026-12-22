@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description>generic geometry smoke</description>
+ <original-file/>
+ <generator>drc: script='.gds_deck_tmp_61676ee9-4bfc-4935-aa5a-045d0ff3cc3a.drc'</generator>
+ <top-cell>dut</top-cell>
+ <tags>
+ </tags>
+ <categories>
+  <category>
+   <name>W_5/2</name>
+   <description>min width 0.06um on 5/2</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>S_5/2</name>
+   <description>min space 0.09um on 5/2</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>W_5/1</name>
+   <description>min width 0.06um on 5/1</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>S_5/1</name>
+   <description>min space 0.09um on 5/1</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>W_23/0</name>
+   <description>min width 0.06um on 23/0</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>S_23/0</name>
+   <description>min space 0.09um on 23/0</description>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>dut</name>
+   <variant/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+ </items>
+</report-database>

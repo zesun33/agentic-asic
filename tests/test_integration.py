@@ -1,6 +1,8 @@
 """Gate 4 Integration Flow & Gate 6 Schema Contract Tests."""
 
 import json
+from pathlib import Path
+from agentic_asic.audit import audit
 import os
 import tempfile
 import unittest
@@ -14,7 +16,9 @@ FIXTURES_DIR = os.path.join(ROOT_DIR, "fixtures")
 
 class TestASICIntegration(unittest.TestCase):
     def setUp(self):
-        self.temp_dir = tempfile.mkdtemp(prefix="asic_test_")
+        workspace = tempfile.TemporaryDirectory(prefix="asic_test_")
+        self.addCleanup(workspace.cleanup)
+        self.temp_dir = workspace.name
 
     def test_full_pipeline_pass_on_counter(self):
         counter_v = os.path.join(FIXTURES_DIR, "counter.v")
@@ -41,12 +45,20 @@ class TestASICIntegration(unittest.TestCase):
         self.assertTrue(results["synthesize"].passed)
         self.assertTrue(results["pnr"].passed)
 
+        path = Path(out["work_dir"]) / "run.json"
+        self.assertTrue(audit(path, {"period_ns": 2.0})["accepted"])
+        self.assertFalse(audit(path, {"period_ns": 1.0})["accepted"])
+        (path.parent / "counter.sdc").write_text(
+            "create_clock -period 4.0 [get_ports clk]"
+        )
+        self.assertFalse(audit(path)["accepted"])
+
         # Gate 6 schema verification
         json_report = SignoffReporter.generate_json_report(
             "counter", results, out["duration_seconds"], out["retries"]
         )
         self.assertEqual(json_report["signoff_status"], "PASS")
-        self.assertEqual(json_report["schema_version"], "1.1.0")
+        self.assertEqual(json_report["schema_version"], "2.0.0")
         self.assertIn("review", json_report["stages"])
         self.assertIn("pnr", json_report["stages"])
 
@@ -71,8 +83,13 @@ class TestASICIntegration(unittest.TestCase):
             do_pnr=False,
         )
         self.assertFalse(out["success"])
-        self.assertEqual(out["failing_stage"], "synthesize")
-        synth_res = out["results"]["synthesize"]
+        self.assertEqual(out["failing_stage"], "review")
+        # Exercise the independent Yosys check even though review rejected the design.
+        from agentic_asic.stages.synthesize import run_synthesize_stage
+
+        synth_res = run_synthesize_stage(
+            ["latch_demo.v"], "latch_demo", cwd=out["work_dir"]
+        )
         self.assertFalse(synth_res.passed)
         self.assertGreater(len(synth_res.inferred_latches), 0)
 
@@ -91,14 +108,15 @@ class TestASICIntegration(unittest.TestCase):
             testbench=alu_tb,
             do_pnr=True,
         )
-        self.assertTrue(out["success"], f"ALU Pipeline failed: {out.get('failing_stage')}")
+        self.assertTrue(
+            out["success"], f"ALU Pipeline failed: {out.get('failing_stage')}"
+        )
         results = out["results"]
         self.assertTrue(results["review"].passed)
         self.assertTrue(results["simulate"].passed)
         self.assertTrue(results["synthesize"].passed)
         self.assertGreater(results["synthesize"].total_cells, 100)
         self.assertTrue(results["pnr"].passed)
-
 
     def test_pipeline_skips_formal_without_asserts(self):
         counter_v = os.path.join(FIXTURES_DIR, "counter.v")
@@ -122,7 +140,7 @@ class TestASICIntegration(unittest.TestCase):
         self.assertFalse(out["success"])
         self.assertEqual(out["failing_stage"], "config")
 
-    def test_pipeline_proves_assert_fixture(self):
+    def test_pipeline_bounds_assert_fixture(self):
         prop_v = os.path.join(FIXTURES_DIR, "counter_assert.sv")
         prop_tb = os.path.join(FIXTURES_DIR, "counter_assert_tb.v")
         pipeline = ASICPipeline(work_dir=self.temp_dir)
@@ -136,7 +154,21 @@ class TestASICIntegration(unittest.TestCase):
         self.assertIn("formal", out["results"])
         formal_res = out["results"]["formal"]
         self.assertTrue(formal_res.passed)
-        self.assertEqual(formal_res.verdict, "PROVEN")
+        self.assertEqual(formal_res.verdict, "BOUNDED_PASS")
+        report = Path(out["work_dir"]) / "run.json"
+        self.assertTrue(audit(report)["accepted"])
+        for name, change in [
+            ("simulate", dict(success=False, behavioralStatus="FAIL")),
+            ("formal", dict(success=False, verdict="FAILED", depth=1)),
+            ("synthesize", dict(success=False, hasLatches=True)),
+        ]:
+            data = json.loads(report.read_text())
+            data["stages"][name]["details"].update(change)
+            altered = report.parent / "tampered.json"
+            altered.write_text(json.dumps(data))
+            self.assertFalse(
+                audit(altered, out["report"]["requirements"])["accepted"], name
+            )
 
     def test_pipeline_refutes_bad_assert_fixture(self):
         prop_v = os.path.join(FIXTURES_DIR, "counter_assert_bad.sv")
@@ -176,8 +208,19 @@ class TestASICIntegration(unittest.TestCase):
         self.assertTrue(signoff_res.passed)
         self.assertTrue(signoff_res.gds_file)
         self.assertTrue(
-            os.path.isfile(os.path.join(self.temp_dir, signoff_res.gds_file)),
+            os.path.isfile(os.path.join(out["work_dir"], signoff_res.gds_file)),
             "Signoff GDS artifact missing",
+        )
+
+    def test_dff_intentional_failure(self):
+        fixture = Path(FIXTURES_DIR)
+        result = ASICPipeline(work_dir=self.temp_dir).run(
+            [fixture / "dff.v"], "dff", testbench=fixture / "test_dff.py", do_pnr=False
+        )
+        self.assertFalse(result["success"])
+        stage = result["results"]["simulate"]
+        self.assertEqual(
+            (stage.tests_passed, stage.tests_failed, stage.tests_skipped), (2, 1, 0)
         )
 
     def test_fpga_flow_icebreaker(self):

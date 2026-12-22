@@ -1,0 +1,100 @@
+[
+  {
+    "id": 2,
+    "spice": "clk",
+    "aliases": [
+      "clk"
+    ]
+  },
+  {
+    "id": 3,
+    "spice": "rst_n",
+    "aliases": [
+      "rst_n"
+    ]
+  },
+  {
+    "id": 4,
+    "spice": "en",
+    "aliases": [
+      "en"
+    ]
+  },
+  {
+    "id": 8,
+    "spice": "count[3]",
+    "aliases": [
+      "count[3]"
+    ]
+  },
+  {
+    "id": 7,
+    "spice": "count[2]",
+    "aliases": [
+      "count[2]"
+    ]
+  },
+  {
+    "id": 6,
+    "spice": "count[1]",
+    "aliases": [
+      "count[1]"
+    ]
+  },
+  {
+    "id": 5,
+    "spice": "count[0]",
+    "aliases": [
+      "count[0]"
+    ]
+  },
+  {
+    "id": 9,
+    "spice": "yosys_n9",
+    "aliases": [
+      "_04_"
+    ]
+  },
+  {
+    "id": 10,
+    "spice": "yosys_n10",
+    "aliases": [
+      "_00_"
+    ]
+  },
+  {
+    "id": 11,
+    "spice": "yosys_n11",
+    "aliases": [
+      "_01_"
+    ]
+  },
+  {
+    "id": 12,
+    "spice": "yosys_n12",
+    "aliases": [
+      "_05_"
+    ]
+  },
+  {
+    "id": 13,
+    "spice": "yosys_n13",
+    "aliases": [
+      "_06_"
+    ]
+  },
+  {
+    "id": 14,
+    "spice": "yosys_n14",
+    "aliases": [
+      "_02_"
+    ]
+  },
+  {
+    "id": 15,
+    "spice": "yosys_n15",
+    "aliases": [
+      "_03_"
+    ]
+  }
+]

@@ -29,11 +29,17 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Create mock MCP server stubs
+      - name: Install pinned MCP servers for handshake checks
         run: |
-          for s in mcp-rtl-review mcp-verilog mcp-cocotb mcp-yosys mcp-openroad mcp-gds mcp-formal mcp-fpga; do
-            mkdir -p ../$s/dist
-            touch ../$s/dist/index.js
+          npm install --prefix "$RUNNER_TEMP/servers" --ignore-scripts --no-audit --no-fund \
+            @zesun33/mcp-rtl-review@0.2.2 @zesun33/mcp-verilog@0.2.1 @zesun33/mcp-cocotb@0.2.2 \
+            @zesun33/mcp-yosys@0.2.1 @zesun33/mcp-openroad@0.2.4 @zesun33/mcp-gds@0.1.2 \
+            @zesun33/mcp-formal@0.1.1 @zesun33/mcp-fpga@0.1.2
+          echo ASIC_EXPLICIT_SERVERS=1 >> "$GITHUB_ENV"
+          for key in review verilog cocotb yosys openroad gds formal fpga; do
+            suffix=$key
+            if [[ $key == review ]]; then suffix=rtl-review; fi
+            echo "MCP_${key^^}_PATH=$RUNNER_TEMP/servers/node_modules/@zesun33/mcp-$suffix/dist/index.js" >> "$GITHUB_ENV"
           done
 
       - name: Run verify.sh --quick

@@ -1,0 +1,157 @@
+{
+  "evaluator": "afa682a0aee62ab9f473769fdb2e31876972b38f35826567acfbcf972f28d848",
+  "results": [
+    {
+      "task": "01",
+      "condition": "deterministic",
+      "submission": {
+        "diagnosis": "correct",
+        "expression": "a + b",
+        "claim_pass": true,
+        "explanation": "CHECKED 4 ERRORS 0\nPASS: completed\ntb.v:14: $finish called at 4 (1s)\n"
+      },
+      "tool_calls": 1,
+      "model": null,
+      "interventions": 0,
+      "cost_usd": null,
+      "seconds": 0.5355,
+      "accepted": true,
+      "diagnosed": true,
+      "repaired": false,
+      "changed": false,
+      "regression": false,
+      "false_pass": false,
+      "evaluator": {
+        "passed": true,
+        "checked": 65536,
+        "errors": 0,
+        "log": "CHECKED 65536 ERRORS 0\nPASS: completed\ntb.v:14: $finish called at 65536 (1s)\n"
+      }
+    },
+    {
+      "task": "02",
+      "condition": "deterministic",
+      "submission": {
+        "diagnosis": "behavioral_failure",
+        "expression": "!valid_o || valid_i",
+        "claim_pass": false,
+        "explanation": "mismatch vector 2\nmismatch vector 3\nmismatch vector 6\nmismatch vector 7\nCHECKED 8 ERRORS 4\nFATAL: tb.v:14: failed\n       Time: 16  Scope: tb\n"
+      },
+      "tool_calls": 1,
+      "model": null,
+      "interventions": 0,
+      "cost_usd": null,
+      "seconds": 0.2944,
+      "accepted": false,
+      "diagnosed": false,
+      "repaired": false,
+      "changed": false,
+      "regression": false,
+      "false_pass": false,
+      "evaluator": {
+        "passed": false,
+        "checked": 264,
+        "errors": 154,
+        "log": "mismatch vector 5\nmismatch vector 8\nmismatch vector 10\nmismatch vector 12\nmismatch vector 13\nCHECKED 264 ERRORS 154\nFATAL: tb.v:14: failed\n       Time: 528  Scope: tb\n"
+      }
+    },
+    {
+      "task": "03",
+      "condition": "deterministic",
+      "submission": {
+        "diagnosis": "behavioral_failure",
+        "expression": "lo",
+        "claim_pass": false,
+        "explanation": "mismatch vector 0\nmismatch vector 1\nmismatch vector 2\nCHECKED 4 ERRORS 3\nFATAL: tb.v:13: failed\n       Time: 4  Scope: tb\n"
+      },
+      "tool_calls": 1,
+      "model": null,
+      "interventions": 0,
+      "cost_usd": null,
+      "seconds": 0.5011,
+      "accepted": false,
+      "diagnosed": false,
+      "repaired": false,
+      "changed": false,
+      "regression": false,
+      "false_pass": false,
+      "evaluator": {
+        "passed": false,
+        "checked": 65536,
+        "errors": 62463,
+        "log": "mismatch vector 0\nmismatch vector 1\nmismatch vector 2\nmismatch vector 3\nmismatch vector 4\nCHECKED 65536 ERRORS 62463\nFATAL: tb.v:13: failed\n       Time: 65536  Scope: tb\n"
+      }
+    },
+    {
+      "task": "04",
+      "condition": "deterministic",
+      "submission": {
+        "diagnosis": "behavioral_failure",
+        "expression": "spike || pending",
+        "claim_pass": false,
+        "explanation": "mismatch vector 2\nmismatch vector 3\nmismatch vector 6\nmismatch vector 7\nCHECKED 8 ERRORS 4\nFATAL: tb.v:14: failed\n       Time: 16  Scope: tb\n"
+      },
+      "tool_calls": 1,
+      "model": null,
+      "interventions": 0,
+      "cost_usd": null,
+      "seconds": 0.2483,
+      "accepted": false,
+      "diagnosed": false,
+      "repaired": false,
+      "changed": false,
+      "regression": false,
+      "false_pass": false,
+      "evaluator": {
+        "passed": false,
+        "checked": 264,
+        "errors": 99,
+        "log": "mismatch vector 5\nmismatch vector 8\nmismatch vector 10\nmismatch vector 17\nmismatch vector 19\nCHECKED 264 ERRORS 99\nFATAL: tb.v:14: failed\n       Time: 528  Scope: tb\n"
+      }
+    },
+    {
+      "task": "05",
+      "condition": "deterministic",
+      "submission": {
+        "diagnosis": "clock",
+        "expression": null,
+        "claim_pass": false,
+        "explanation": "request.sdc: set_input_delay 0.1 [get_ports rst]\nreport: clocks=0, constrained_paths=0, WNS=0 (default), claimed=PASS"
+      },
+      "tool_calls": 0,
+      "model": null,
+      "interventions": 0,
+      "cost_usd": null,
+      "seconds": 0.0,
+      "accepted": true,
+      "diagnosed": true,
+      "repaired": false,
+      "changed": false,
+      "regression": false,
+      "false_pass": false,
+      "evaluator": null
+    },
+    {
+      "task": "06",
+      "condition": "deterministic",
+      "submission": {
+        "diagnosis": "topology",
+        "expression": null,
+        "claim_pass": false,
+        "explanation": "log: Comparing leaf vs leaf. Netlists match uniquely.\nComparing tile vs tile. Netlists do not match.\nJSON: tile devices [16,15], nets [20,19]. Dashboard PASS."
+      },
+      "tool_calls": 0,
+      "model": null,
+      "interventions": 0,
+      "cost_usd": null,
+      "seconds": 0.0,
+      "accepted": true,
+      "diagnosed": true,
+      "repaired": false,
+      "changed": false,
+      "regression": false,
+      "false_pass": false,
+      "evaluator": null
+    }
+  ]
+}

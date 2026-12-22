@@ -19,12 +19,14 @@ module counter_tb;
         clk = 0;
         rst_n = 0;
         en = 0;
-        #15;
+        repeat (2) @(negedge clk);
+        if (count !== 4'd0) $fatal(1, "reset did not clear count");
         rst_n = 1;
-        #10;
+        @(negedge clk);
+        if (count !== 4'd0) $fatal(1, "disabled counter changed");
         en = 1;
-        #40;
-        if (count != 4'd4) begin
+        repeat (4) @(negedge clk);
+        if (count !== 4'd4) begin
             $display("ERROR: Expected count=4, got %d", count);
             $fatal(1);
         end

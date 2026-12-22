@@ -28,3 +28,8 @@ MEMORY.local.md
 .memory/
 *.memory.md
 *.local.md
+
+# Include the evidence referenced by the checked example.
+!results/sky130-counter/*
+!results/register-file/*
+!results/elastic-buffer/run-*/*

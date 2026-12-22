@@ -42,14 +42,14 @@ run_gate_2() {
 
 run_gate_3() {
   printf "\033[1;36mGate 3 — Unit Tests\033[0m\n"
-  PYTHONPATH=src python3 -m unittest tests/test_spec.py tests/test_mcp_client.py tests/test_stages.py -v
+  PYTHONPATH=src python3 -m unittest tests/test_spec.py tests/test_mcp_client.py tests/test_stages.py tests/test_evidence.py tests/test_trials.py -v
   pass 3 "Unit tests and spec verification passed"
 }
 
 run_gate_4() {
   printf "\033[1;36mGate 4 — Multi-Stage Integration Fixture Flow\033[0m\n"
   if [ "$QUICK" = "1" ]; then
-    pass 4 "Integration execution skipped (--quick)"
+    echo "SKIPPED Gate 4 (--quick)"
     return 0
   fi
   PYTHONPATH=src python3 -m unittest tests/test_integration.py -v
@@ -70,16 +70,22 @@ run_gate_6() {
   test -f transcripts/golden_tapeout_report.md || fail 6 "transcripts/golden_tapeout_report.md missing"
   
   # Validate JSON schema keys
-  python3 -c '
+  PYTHONPATH=src python3 -c '
 import json
 with open("transcripts/golden_asic_flow.json") as f:
     d = json.load(f)
-assert d["schema_version"] == "1.1.0"
+assert d["schema_version"] == "2.0.0"
 assert d["signoff_status"] == "PASS"
 assert "review" in d["stages"]
 assert "simulate" in d["stages"]
 assert "synthesize" in d["stages"]
 assert "pnr" in d["stages"]
+from agentic_asic.reporter import SignoffReporter
+assert all(d["stages"][name]["status"]=="PASS" for name in d["requirements"]["required"])
+assert d["stages"]["simulate"]["tests_passed"]>0
+assert d["stages"]["pnr"]["details"]["pnr"]["timing"]["valid"]
+assert d["stages"]["signoff"]["details"]["checks"]["lvs"]=="SKIPPED"
+assert SignoffReporter.render(d)==open("transcripts/golden_tapeout_report.md").read()
 ' || fail 6 "Golden transcript failed schema assertion"
   pass 6 "Golden transcript and signoff reports adhere to schema contract"
 }
@@ -91,7 +97,7 @@ run_all() {
   [ -z "$GATE" ] || [ "$GATE" = "4" ] && run_gate_4
   [ -z "$GATE" ] || [ "$GATE" = "5" ] && run_gate_5
   [ -z "$GATE" ] || [ "$GATE" = "6" ] && run_gate_6
-  printf "\033[1;32mAll verification gates passed.\033[0m\n"
+  printf "\033[1;32mRequested checks complete.\033[0m\n"
 }
 
 run_all

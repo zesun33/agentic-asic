@@ -1,0 +1,137 @@
+{
+  "schema_version": "2.0.0",
+  "tool": "agentic-asic",
+  "design": "dut",
+  "signoff_status": "FAIL",
+  "success": false,
+  "failing_stage": "simulate",
+  "requirements": {
+    "target": "nangate45",
+    "scope": "behavioral test and synthesis",
+    "required": [
+      "review",
+      "simulate",
+      "synthesize"
+    ],
+    "top": "dut",
+    "inputs": {
+      "dut.v": "fe642d9af7098a28e848c0fe331c001635212b69ca577a41612278b9fe8398d9",
+      "ready_tb.v": "79abf95923cb20160d3dad0d0c220b7250217c6a15cfbcee7d3e84285c615d84"
+    },
+    "testbench": "ready_tb.v",
+    "formal_mode": "bmc",
+    "formal_depth": 10,
+    "formal_enabled": true,
+    "formal_defines": null,
+    "utilization": 0.7,
+    "min_review_score": 70,
+    "run_id": "run-_rgnqqvt",
+    "sdc": null,
+    "period_ns": null
+  },
+  "stages": {
+    "review": {
+      "stage_name": "review",
+      "passed": true,
+      "details": {
+        "passed": true,
+        "score": 100,
+        "totalViolations": 0,
+        "errors": 0,
+        "warnings": 0,
+        "info": 0,
+        "violations": [],
+        "metrics": {
+          "modulesAnalyzed": 1,
+          "alwaysBlocksAnalyzed": 2,
+          "sequentialBlocks": 1,
+          "combinationalBlocks": 1,
+          "linesAnalyzed": 5
+        },
+        "rulesChecked": [
+          "SEQ_BLOCKING_ASSIGN",
+          "COMB_NONBLOCKING_ASSIGN",
+          "RESET_POLARITY_MISMATCH",
+          "WIDTH_MISMATCH",
+          "UNSIGNED_COMPARISON",
+          "UNDRIVEN_NET",
+          "COMBINATIONAL_LOOP",
+          "UNUSED_SIGNAL",
+          "MISSING_RESET",
+          "LATCH_RISK",
+          "MULTIPLE_DRIVERS",
+          "CASE_DEFAULT_MISSING",
+          "INITIAL_BLOCK_SYNTH"
+        ]
+      },
+      "error_message": null,
+      "diagnostics": [],
+      "status": "PASS",
+      "score": 100,
+      "violations": [],
+      "required": true,
+      "execution": "COMPLETED"
+    },
+    "simulate": {
+      "stage_name": "simulate",
+      "passed": false,
+      "details": {
+        "exitCode": 1,
+        "stdout": "FATAL: ready_tb.v:41: cycle 3: ready_o=1 with occupancy=1 and ready_i=0\n       Time: 24000  Scope: dut_tb.step\n",
+        "stderr": "",
+        "timedOut": false,
+        "success": false,
+        "errors": [
+          "FATAL: ready_tb.v:41: cycle 3: ready_o=1 with occupancy=1 and ready_i=0"
+        ],
+        "behavioralStatus": "FAIL"
+      },
+      "error_message": "Icarus Verilog testbench simulation failed",
+      "diagnostics": [],
+      "status": "FAIL",
+      "simulator": "iverilog",
+      "tests_run": 1,
+      "tests_passed": 0,
+      "tests_failed": 1,
+      "tests_skipped": 0,
+      "sim_log": "FATAL: ready_tb.v:41: cycle 3: ready_o=1 with occupancy=1 and ready_i=0\n       Time: 24000  Scope: dut_tb.step\n",
+      "required": true,
+      "execution": "COMPLETED"
+    },
+    "formal": {
+      "status": "SKIPPED",
+      "passed": false,
+      "reason": "Not requested or not applicable",
+      "required": false,
+      "execution": "SKIPPED"
+    },
+    "synthesize": {
+      "status": "SKIPPED",
+      "passed": false,
+      "reason": "Blocked by earlier stage",
+      "required": true,
+      "execution": "SKIPPED"
+    },
+    "pnr": {
+      "status": "SKIPPED",
+      "passed": false,
+      "reason": "Not requested or not applicable",
+      "required": false,
+      "execution": "SKIPPED"
+    },
+    "signoff": {
+      "status": "SKIPPED",
+      "passed": false,
+      "reason": "Not requested or not applicable",
+      "required": false,
+      "execution": "SKIPPED"
+    }
+  },
+  "attempts": [],
+  "artifacts": {
+    "dut.v": "fe642d9af7098a28e848c0fe331c001635212b69ca577a41612278b9fe8398d9",
+    "ready_tb.v": "79abf95923cb20160d3dad0d0c220b7250217c6a15cfbcee7d3e84285c615d84"
+  },
+  "total_duration_seconds": 1.146,
+  "self_healing_retries": 0
+}

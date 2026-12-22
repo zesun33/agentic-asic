@@ -1,0 +1,54 @@
+{
+  "accepted": true,
+  "period_ns": 2.0,
+  "points": [
+    {
+      "accepted": true,
+      "utilization": 0.25,
+      "measured_utilization_pct": 28.82,
+      "core_um2": 107.99600000000001,
+      "setup_ns": 1.48477,
+      "hold_ns": 0.094695,
+      "route_violations": null,
+      "wires": null,
+      "parasitics": "global-routing",
+      "findings": []
+    },
+    {
+      "accepted": true,
+      "utilization": 0.35,
+      "measured_utilization_pct": 39.8,
+      "core_um2": 78.20400000000001,
+      "setup_ns": 1.483819,
+      "hold_ns": 0.094346,
+      "route_violations": null,
+      "wires": null,
+      "parasitics": "global-routing",
+      "findings": []
+    },
+    {
+      "accepted": true,
+      "utilization": 0.45,
+      "measured_utilization_pct": 54.42,
+      "core_um2": 57.19,
+      "setup_ns": 1.484664,
+      "hold_ns": 0.094017,
+      "route_violations": null,
+      "wires": null,
+      "parasitics": "global-routing",
+      "findings": []
+    }
+  ],
+  "selected": {
+    "accepted": true,
+    "utilization": 0.45,
+    "measured_utilization_pct": 54.42,
+    "core_um2": 57.19,
+    "setup_ns": 1.484664,
+    "hold_ns": 0.094017,
+    "route_violations": null,
+    "wires": null,
+    "parasitics": "global-routing",
+    "findings": []
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "scope": "global routing only",
+  "stage_name": "pnr",
+  "passed": false,
+  "details": {
+    "pnr": {
+      "success": true,
+      "topModule": "regfile32x32",
+      "platform": "sky130",
+      "dieArea": {
+        "llx": 0,
+        "lly": 0,
+        "urx": 407.95,
+        "ury": 407.95,
+        "width": 407.95,
+        "height": 407.95
+      },
+      "coreArea": {
+        "llx": 15.18,
+        "lly": 16.32,
+        "urx": 392.84,
+        "ury": 391.68,
+        "width": 377.66,
+        "height": 375.36
+      },
+      "cellCount": 6260,
+      "utilization": 36.23,
+      "hpwl": 145461.6,
+      "timing": {
+        "timingMet": false,
+        "wns": -0.039618,
+        "tns": -0.145515,
+        "clockCount": 1,
+        "clockPeriod": 10,
+        "clockSinks": 1024,
+        "setupSlack": -0.039618,
+        "holdSlack": -0.467194,
+        "constrainedPaths": 4,
+        "parasitics": "global-routing",
+        "valid": true
+      },
+      "preRepairTiming": {
+        "timingMet": false,
+        "wns": 0,
+        "tns": 0,
+        "clockCount": 1,
+        "clockPeriod": 10,
+        "clockSinks": 1024,
+        "setupSlack": 0.587576,
+        "holdSlack": -0.438847,
+        "constrainedPaths": 4,
+        "parasitics": "placement",
+        "valid": true
+      },
+      "holdBuffers": 32,
+      "poweredSpiceFile": "global.def.powered.spice",
+      "timingReportFile": "global.def.timing.log",
+      "liberty": "/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_100C_1v80.lib",
+      "defFile": "global.def",
+      "timedOut": false,
+      "warnings": [
+        "[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.",
+        "[WARNING IFP-0028] Core area lower left (15.000, 15.000) snapped to (15.180, 16.320).",
+        "[WARNING RSZ-0064] Unable to repair all hold checks within margin."
+      ],
+      "errors": []
+    }
+  },
+  "error_message": "Timing violation at 10.0 ns: setup -0.039618, hold -0.467194",
+  "diagnostics": [],
+  "status": "FAIL",
+  "wns_ns": -0.039618,
+  "tns_ns": -0.145515,
+  "clock_period_ns": 10.0,
+  "core_utilization": 0.35,
+  "platform": "sky130",
+  "def_file": "global.def",
+  "timing_met": false,
+  "powered_spice": "global.def.powered.spice",
+  "timed_out": false
+}

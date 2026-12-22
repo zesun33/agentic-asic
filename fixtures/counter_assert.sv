@@ -1,5 +1,5 @@
 // Counter with an embedded assertion that holds by construction.
-// Used by formal-stage integration tests (BMC proves count < 16).
+// Structural width check only. This does not establish correct counting.
 module counter_assert (
     input  wire       clk,
     input  wire       rst_n,

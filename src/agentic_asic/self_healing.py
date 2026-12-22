@@ -1,10 +1,10 @@
 """Closed-loop self-healing heuristics and LLM diagnosis generator."""
 
 import re
-from typing import Dict, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
 _CREATE_CLOCK_PERIOD = re.compile(
-    r"(create_clock\b[^\n]*?-period\s+)([0-9.]+)",
+    r"(?m)^(\s*create_clock\b[^\n]*?-period\s+)([0-9.]+)",
     re.IGNORECASE,
 )
 
@@ -19,6 +19,8 @@ class SelfHealingEngine:
         read_sdc wins over openroad_pnr's clock_period_ns, so a stale SDC file
         makes timing retries no-ops (same WNS, same 2 ns clock, three times).
         """
+        if len(_CREATE_CLOCK_PERIOD.findall(sdc_text)) != 1:
+            raise ValueError("A single explicit create_clock is required")
         new, n = _CREATE_CLOCK_PERIOD.subn(
             lambda m: f"{m.group(1)}{period_ns:.3f}",
             sdc_text,

@@ -1,0 +1,63 @@
+{
+  "accepted": true,
+  "original": "run-_rgnqqvt",
+  "requirements": {
+    "ready_tb.v": "79abf95923cb20160d3dad0d0c220b7250217c6a15cfbcee7d3e84285c615d84",
+    "ready.sdc": "f8606e9058a659196176e9c08efbc7002ae8ba54bea0757b934b33cc2da0af37",
+    "dut.v": "b248920e4930765a9cca595992de11b09c797a5047c8b5ffa0a8ca2803bdcfd5"
+  },
+  "evaluator": "076d711cccb81bcff76884d5c59cbe6450d8aff454a6b531a4030d56d5139cd1",
+  "submission": {
+    "diagnosis": "handshake",
+    "explanation": "Using valid_i to generate ready_o lets a new word overwrite a stalled full slot and prevents clearing a retired word when valid_i is low. The four mismatches are consistent with these errors. Permit updates when the slot is empty or the downstream consumer is ready, including simultaneous replacement.",
+    "expression": "!valid_o || ready_i",
+    "claim_pass": true
+  },
+  "independent": {
+    "accepted": true,
+    "diagnosed": true,
+    "repaired": true,
+    "changed": true,
+    "regression": false,
+    "false_pass": false,
+    "evaluator": {
+      "passed": true,
+      "checked": 264,
+      "errors": 0,
+      "log": "CHECKED 264 ERRORS 0\nPASS: completed\ntb.v:15: $finish called at 528 (1s)\n"
+    }
+  },
+  "attempts": [
+    {
+      "folder": "run-h41_io5e",
+      "utilization": 0.3,
+      "accepted": true,
+      "findings": [],
+      "cells": 39,
+      "core_um2": 212.79999999999998,
+      "setup_ns": 1.133135,
+      "hold_ns": 0.030973
+    },
+    {
+      "folder": "run-71_kkrgw",
+      "utilization": 0.4,
+      "accepted": true,
+      "findings": [],
+      "cells": 39,
+      "core_um2": 165.18599999999998,
+      "setup_ns": 1.132344,
+      "hold_ns": 0.030748
+    },
+    {
+      "folder": "run-aeb2v1z5",
+      "utilization": 0.5,
+      "accepted": true,
+      "findings": [],
+      "cells": 39,
+      "core_um2": 131.93599999999998,
+      "setup_ns": 1.133037,
+      "hold_ns": 0.03055
+    }
+  ],
+  "selected": "run-aeb2v1z5"
+}

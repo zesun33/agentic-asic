@@ -1,6 +1,5 @@
 """Stage 1: AST Code Review & Quality Audit via @zesun33/mcp-rtl-review."""
 
-import os
 from typing import Any, Dict, List, Optional
 from agentic_asic.mcp_client import MCPClientSession, MCPServerLocator
 from agentic_asic.stages import ReviewStageResult
@@ -47,12 +46,14 @@ def run_review_stage(
 
         score = res.get("score", 0)
         violations = res.get("violations", [])
-        errors_count = res.get("errors", 0)
-        
-        passed = (score >= min_score) and (errors_count == 0)
+        errors_count = res.get("errors")
+
+        passed = (
+            (score >= min_score) and (errors_count == 0) and res.get("passed") is True
+        )
         diagnostics = []
         for v in violations:
-            rule = v.get("rule", "UNKNOWN")
+            rule = v.get("ruleId", v.get("rule", "UNKNOWN"))
             msg = v.get("message", "")
             line = v.get("line", "?")
             diagnostics.append(f"[Line {line}] {rule}: {msg}")
@@ -64,7 +65,9 @@ def run_review_stage(
             violations=violations,
             diagnostics=diagnostics,
             details=res,
-            error_message=None if passed else f"Review score {score}/100 below threshold {min_score} or has {errors_count} critical error(s)",
+            error_message=None
+            if passed
+            else f"Review rejected by {ruleset} policy (score {score}/100, minimum {min_score}, errors {errors_count}, warnings {res.get('warnings', 0)})",
         )
     except Exception as e:
         return ReviewStageResult(

@@ -3,7 +3,7 @@
 import os
 from typing import Any, Dict, List, Optional
 from agentic_asic.mcp_client import MCPClientSession, MCPServerLocator
-from agentic_asic.stages import SynthStageResult
+from agentic_asic.stages import SynthStageResult, valid_output
 
 
 def _relpath_if_possible(p: str, start: Optional[str]) -> str:
@@ -43,6 +43,7 @@ def run_synthesize_stage(
                 passed=False,
                 error_message="Could not resolve @zesun33/mcp-yosys executable",
             )
+        cwd = cwd or os.getcwd()
         session = MCPClientSession(cmd, cwd=cwd)
         owns_session = True
 
@@ -56,10 +57,35 @@ def run_synthesize_stage(
             latch_args["cwd"] = cwd
 
         latch_res = session.call_tool("yosys_check_latch", latch_args)
+        if (
+            not isinstance(latch_res, dict)
+            or latch_res.get("success") is not True
+            or latch_res.get("errors")
+            or not isinstance(latch_res.get("hasLatches"), bool)
+            or not isinstance(latch_res.get("hasCombinationalLoops"), bool)
+        ):
+            return SynthStageResult(
+                "synthesize",
+                False,
+                details={"latch": latch_res},
+                error_message="Latch analysis unavailable",
+                status="TOOL_ERROR",
+            )
+        if latch_res["hasCombinationalLoops"]:
+            return SynthStageResult(
+                "synthesize",
+                False,
+                details={"latch": latch_res},
+                error_message="Combinational loop detected",
+            )
         inferred_latches: List[str] = []
         if isinstance(latch_res, dict):
-            has_latches = latch_res.get("hasLatches", False) or latch_res.get("has_latches", False)
-            raw_latches = latch_res.get("latches") or latch_res.get("inferred_latches") or []
+            has_latches = latch_res.get("hasLatches", False) or latch_res.get(
+                "has_latches", False
+            )
+            raw_latches = (
+                latch_res.get("latches") or latch_res.get("inferred_latches") or []
+            )
             if isinstance(raw_latches, list):
                 for item in raw_latches:
                     if isinstance(item, dict):
@@ -102,10 +128,18 @@ def run_synthesize_stage(
                 error_message=f"Invalid response from yosys_synthesize: {synth_res}",
             )
 
-        passed = synth_res.get("success", synth_res.get("passed", False))
+        passed = synth_res.get("success") is True and not synth_res.get("errors")
         cell_counts = synth_res.get("cellsByType") or synth_res.get("cell_counts") or {}
-        total_cells = synth_res.get("cellCount") or synth_res.get("total_cells") or sum(cell_counts.values()) if cell_counts else 0
-        netlist_path = synth_res.get("netlistPath") or synth_res.get("output_netlist") or output_netlist
+        total_cells = (
+            synth_res.get("cellCount")
+            or synth_res.get("total_cells")
+            or sum(cell_counts.values())
+        )
+        netlist_path = synth_res.get("netlistPath") or synth_res.get("output_netlist")
+        if type(total_cells) is not int or total_cells <= 0:
+            passed = False
+        if norm_netlist and not valid_output(netlist_path, cwd):
+            passed = False
         if netlist_path and cwd and not os.path.isabs(netlist_path):
             netlist_path = os.path.join(cwd, netlist_path)
 
@@ -122,14 +156,23 @@ def run_synthesize_stage(
                 spice_args["cwd"] = cwd
             spice_res = session.call_tool("yosys_write_spice", spice_args)
             spice_details["spice"] = spice_res
-            if isinstance(spice_res, dict) and spice_res.get("success"):
+            if (
+                isinstance(spice_res, dict)
+                and spice_res.get("success") is True
+                and spice_res.get("validated") is True
+                and not spice_res.get("errors")
+                and valid_output(spice_res.get("spiceFile"), cwd)
+            ):
                 spice_path = spice_res.get("spiceFile") or output_spice
                 if spice_path and cwd and not os.path.isabs(spice_path):
                     spice_path = os.path.join(cwd, spice_path)
 
+        if norm_spice and not spice_path:
+            passed = False
         return SynthStageResult(
             stage_name="synthesize",
             passed=passed,
+            status="PASS" if passed else "TOOL_ERROR",
             target=target,
             total_cells=total_cells,
             cell_counts=cell_counts,
@@ -137,7 +180,9 @@ def run_synthesize_stage(
             netlist_file=netlist_path,
             spice_file=spice_path,
             details={"synth": synth_res, "latch": latch_res, **spice_details},
-            error_message=None if passed else "Yosys synthesis failed to generate netlist",
+            error_message=None
+            if passed
+            else "Missing or invalid Yosys netlist or requested SPICE export",
         )
     except Exception as e:
         return SynthStageResult(

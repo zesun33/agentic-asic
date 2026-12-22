@@ -1,0 +1,192 @@
+[INFO ODB-0222] Reading LEF file: /opt/platforms/nangate45/NangateOpenCellLibrary.tech.lef
+[INFO ODB-0223]     Created 22 technology layers
+[INFO ODB-0224]     Created 27 technology vias
+[INFO ODB-0226] Finished LEF file:  /opt/platforms/nangate45/NangateOpenCellLibrary.tech.lef
+[INFO ODB-0222] Reading LEF file: /opt/platforms/nangate45/NangateOpenCellLibrary.macro.lef
+[INFO ODB-0225]     Created 134 library cells
+[INFO ODB-0226] Finished LEF file:  /opt/platforms/nangate45/NangateOpenCellLibrary.macro.lef
+[WARNING IFP-0028] Core area lower left (15.000, 15.000) snapped to (15.010, 15.400).
+[INFO IFP-0001] Added 8 rows of 62 site FreePDK45_38x28_10R_NP_162NW_34O.
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0010] Tentative 0 to set up sections.
+[INFO PPL-0001] Number of slots           500
+[INFO PPL-0002] Number of I/O             22
+[INFO PPL-0003] Number of I/O w/sink      22
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0006] Slots increase factor     0.01
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 506.83 um.
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: 380 2800
+[INFO GPL-0004] CoreAreaLxLy: 30020 30800
+[INFO GPL-0005] CoreAreaUxUy: 53580 53200
+[INFO GPL-0006] NumInstances: 39
+[INFO GPL-0007] NumPlaceInstances: 39
+[INFO GPL-0008] NumFixedInstances: 0
+[INFO GPL-0009] NumDummyInstances: 0
+[INFO GPL-0010] NumNets: 60
+[INFO GPL-0011] NumPins: 171
+[INFO GPL-0012] DieAreaLxLy: 0 0
+[INFO GPL-0013] DieAreaUxUy: 83790 83790
+[INFO GPL-0014] CoreAreaLxLy: 30020 30800
+[INFO GPL-0015] CoreAreaUxUy: 53580 53200
+[INFO GPL-0016] CoreArea: 527744000
+[INFO GPL-0017] NonPlaceInstsArea: 0
+[INFO GPL-0018] PlaceInstsArea: 283024000
+[INFO GPL-0019] Util(%): 53.63
+[INFO GPL-0020] StdInstsArea: 283024000
+[INFO GPL-0021] MacroInstsArea: 0
+[INFO GPL-0031] FillerInit: NumGCells: 75
+[INFO GPL-0032] FillerInit: NumGNets: 60
+[INFO GPL-0033] FillerInit: NumGPins: 171
+[INFO GPL-0023] TargetDensity: 1.00
+[INFO GPL-0024] AveragePlaceInstArea: 7257025
+[INFO GPL-0025] IdealBinArea: 7257025
+[INFO GPL-0026] IdealBinCnt: 72
+[INFO GPL-0027] TotalBinArea: 527744000
+[INFO GPL-0028] BinCnt: 8 8
+[INFO GPL-0029] BinSize: 2945 2800
+[INFO GPL-0030] NumBins: 64
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: 380 2800
+[INFO GPL-0004] CoreAreaLxLy: 30020 30800
+[INFO GPL-0005] CoreAreaUxUy: 53580 53200
+[INFO GPL-0006] NumInstances: 39
+[INFO GPL-0007] NumPlaceInstances: 39
+[INFO GPL-0008] NumFixedInstances: 0
+[INFO GPL-0009] NumDummyInstances: 0
+[INFO GPL-0010] NumNets: 60
+[INFO GPL-0011] NumPins: 171
+[INFO GPL-0012] DieAreaLxLy: 0 0
+[INFO GPL-0013] DieAreaUxUy: 83790 83790
+[INFO GPL-0014] CoreAreaLxLy: 30020 30800
+[INFO GPL-0015] CoreAreaUxUy: 53580 53200
+[INFO GPL-0016] CoreArea: 527744000
+[INFO GPL-0017] NonPlaceInstsArea: 0
+[INFO GPL-0018] PlaceInstsArea: 283024000
+[INFO GPL-0019] Util(%): 53.63
+[INFO GPL-0020] StdInstsArea: 283024000
+[INFO GPL-0021] MacroInstsArea: 0
+[InitialPlace]  Iter: 1 CG residual: 0.00000010 HPWL: 3020640
+[InitialPlace]  Iter: 2 CG residual: 0.00000012 HPWL: 471480
+[InitialPlace]  Iter: 3 CG residual: 0.00000006 HPWL: 470597
+[InitialPlace]  Iter: 4 CG residual: 0.00000008 HPWL: 470727
+[InitialPlace]  Iter: 5 CG residual: 0.00000011 HPWL: 473456
+[INFO GPL-0031] FillerInit: NumGCells: 39
+[INFO GPL-0032] FillerInit: NumGNets: 60
+[INFO GPL-0033] FillerInit: NumGPins: 171
+[INFO GPL-0023] TargetDensity: 0.55
+[INFO GPL-0024] AveragePlaceInstArea: 7257025
+[INFO GPL-0025] IdealBinArea: 13284191
+[INFO GPL-0026] IdealBinCnt: 39
+[INFO GPL-0027] TotalBinArea: 527744000
+[INFO GPL-0028] BinCnt: 4 4
+[INFO GPL-0029] BinSize: 5890 5600
+[INFO GPL-0030] NumBins: 16
+[NesterovSolve] Iter: 1 overflow: 0.711765 HPWL: 898735
+[NesterovSolve] Iter: 10 overflow: 0.691473 HPWL: 896955
+[NesterovSolve] Iter: 20 overflow: 0.692079 HPWL: 896769
+[NesterovSolve] Iter: 30 overflow: 0.692143 HPWL: 896712
+[NesterovSolve] Iter: 40 overflow: 0.692263 HPWL: 896717
+[NesterovSolve] Iter: 50 overflow: 0.692208 HPWL: 896713
+[NesterovSolve] Iter: 60 overflow: 0.692184 HPWL: 896708
+[NesterovSolve] Iter: 70 overflow: 0.692179 HPWL: 896692
+[NesterovSolve] Iter: 80 overflow: 0.692134 HPWL: 896662
+[NesterovSolve] Iter: 90 overflow: 0.692048 HPWL: 896654
+[NesterovSolve] Iter: 100 overflow: 0.69185 HPWL: 896638
+[NesterovSolve] Iter: 110 overflow: 0.690775 HPWL: 896623
+[NesterovSolve] Iter: 120 overflow: 0.688104 HPWL: 896586
+[NesterovSolve] Iter: 130 overflow: 0.682186 HPWL: 896540
+[NesterovSolve] Iter: 140 overflow: 0.669646 HPWL: 896548
+[NesterovSolve] Iter: 150 overflow: 0.649146 HPWL: 898719
+[NesterovSolve] Iter: 160 overflow: 0.618959 HPWL: 903350
+[NesterovSolve] Iter: 170 overflow: 0.583597 HPWL: 912075
+[NesterovSolve] Iter: 180 overflow: 0.544363 HPWL: 924242
+[NesterovSolve] Iter: 190 overflow: 0.512381 HPWL: 941706
+[NesterovSolve] Iter: 200 overflow: 0.470206 HPWL: 964860
+[NesterovSolve] Iter: 210 overflow: 0.379171 HPWL: 1010763
+[NesterovSolve] Iter: 220 overflow: 0.33315 HPWL: 1048482
+[NesterovSolve] Iter: 230 overflow: 0.274567 HPWL: 1071985
+[NesterovSolve] Iter: 240 overflow: 0.229586 HPWL: 1090577
+[NesterovSolve] Iter: 250 overflow: 0.179367 HPWL: 1105155
+[NesterovSolve] Iter: 260 overflow: 0.135656 HPWL: 1114489
+[NesterovSolve] Iter: 270 overflow: 0.0983004 HPWL: 1123695
+[NesterovSolve] Finished with Overflow: 0.098300
+[WARNING DPL-0038] No 1-site fill cells detected.  To remove 1-site gaps use the -disallow_one_site_gaps flag.
+Placement Analysis
+---------------------------------
+total displacement         49.1 u
+average displacement        1.3 u
+max displacement            2.9 u
+original HPWL             558.4 u
+legalized HPWL            600.9 u
+delta HPWL                    8 %
+
+MCP_TIMING_BEGIN final
+MCP_RC global-routing
+MCP_CLOCK 1 2.000000 9
+Startpoint: ready_i (input port clocked by clk)
+Endpoint: ready_o (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.400000    0.400000 v input external delay
+   0.000000    0.400000 v ready_i (in)
+   0.043873    0.443873 ^ _48_/ZN (INV_X1)
+   0.023019    0.466893 v _49_/ZN (NAND2_X1)
+   0.000070    0.466963 v ready_o (out)
+               0.466963   data arrival time
+
+   2.000000    2.000000   clock clk (rise edge)
+   0.000000    2.000000   clock network delay (ideal)
+   0.000000    2.000000   clock reconvergence pessimism
+  -0.400000    1.600000   output external delay
+               1.600000   data required time
+-----------------------------------------------------------------
+               1.600000   data required time
+              -0.466963   data arrival time
+-----------------------------------------------------------------
+               1.133037   slack (MET)
+
+
+Startpoint: _75_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: q[6] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ _75_/CK (DFF_X1)
+   0.080499    0.080499 v _75_/Q (DFF_X1)
+   0.000052    0.080550 v q[6] (out)
+               0.080550   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+   0.050000    0.050000   output external delay
+               0.050000   data required time
+-----------------------------------------------------------------
+               0.050000   data required time
+              -0.080550   data arrival time
+-----------------------------------------------------------------
+               0.030550   slack (MET)
+
+
+wns 0.000000
+tns 0.000000
+MCP_SETUP
+worst slack 1.133037
+MCP_HOLD
+worst slack 0.030550
+MCP_TIMING_END
+PNR_COMPLETE: dut_routed.def
+

@@ -1,0 +1,238 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN dut ;
+UNITS DISTANCE MICRONS 2000 ;
+DIEAREA ( 0 0 ) ( 90720 90720 ) ;
+ROW ROW_0 FreePDK45_38x28_10R_NP_162NW_34O 30020 30800 N DO 80 BY 1 STEP 380 0 ;
+ROW ROW_1 FreePDK45_38x28_10R_NP_162NW_34O 30020 33600 FS DO 80 BY 1 STEP 380 0 ;
+ROW ROW_2 FreePDK45_38x28_10R_NP_162NW_34O 30020 36400 N DO 80 BY 1 STEP 380 0 ;
+ROW ROW_3 FreePDK45_38x28_10R_NP_162NW_34O 30020 39200 FS DO 80 BY 1 STEP 380 0 ;
+ROW ROW_4 FreePDK45_38x28_10R_NP_162NW_34O 30020 42000 N DO 80 BY 1 STEP 380 0 ;
+ROW ROW_5 FreePDK45_38x28_10R_NP_162NW_34O 30020 44800 FS DO 80 BY 1 STEP 380 0 ;
+ROW ROW_6 FreePDK45_38x28_10R_NP_162NW_34O 30020 47600 N DO 80 BY 1 STEP 380 0 ;
+ROW ROW_7 FreePDK45_38x28_10R_NP_162NW_34O 30020 50400 FS DO 80 BY 1 STEP 380 0 ;
+ROW ROW_8 FreePDK45_38x28_10R_NP_162NW_34O 30020 53200 N DO 80 BY 1 STEP 380 0 ;
+ROW ROW_9 FreePDK45_38x28_10R_NP_162NW_34O 30020 56000 FS DO 80 BY 1 STEP 380 0 ;
+TRACKS X 190 DO 324 STEP 280 LAYER metal1 ;
+TRACKS Y 140 DO 324 STEP 280 LAYER metal1 ;
+TRACKS X 190 DO 239 STEP 380 LAYER metal2 ;
+TRACKS Y 140 DO 239 STEP 380 LAYER metal2 ;
+TRACKS X 190 DO 324 STEP 280 LAYER metal3 ;
+TRACKS Y 140 DO 324 STEP 280 LAYER metal3 ;
+TRACKS X 190 DO 162 STEP 560 LAYER metal4 ;
+TRACKS Y 140 DO 162 STEP 560 LAYER metal4 ;
+TRACKS X 190 DO 162 STEP 560 LAYER metal5 ;
+TRACKS Y 140 DO 162 STEP 560 LAYER metal5 ;
+TRACKS X 190 DO 162 STEP 560 LAYER metal6 ;
+TRACKS Y 140 DO 162 STEP 560 LAYER metal6 ;
+TRACKS X 1790 DO 56 STEP 1600 LAYER metal7 ;
+TRACKS Y 1740 DO 56 STEP 1600 LAYER metal7 ;
+TRACKS X 1790 DO 56 STEP 1600 LAYER metal8 ;
+TRACKS Y 1740 DO 56 STEP 1600 LAYER metal8 ;
+TRACKS X 3390 DO 28 STEP 3200 LAYER metal9 ;
+TRACKS Y 3340 DO 28 STEP 3200 LAYER metal9 ;
+TRACKS X 3390 DO 28 STEP 3200 LAYER metal10 ;
+TRACKS Y 3340 DO 28 STEP 3200 LAYER metal10 ;
+GCELLGRID X 0 DO 21 STEP 4200 ;
+GCELLGRID Y 0 DO 21 STEP 4200 ;
+COMPONENTS 39 ;
+    - _38_ INV_X1 + PLACED ( 36480 50400 ) FS ;
+    - _39_ INV_X1 + PLACED ( 33820 39200 ) FS ;
+    - _40_ INV_X1 + PLACED ( 33060 39200 ) FS ;
+    - _41_ INV_X1 + PLACED ( 41040 50400 ) FS ;
+    - _42_ INV_X1 + PLACED ( 48640 39200 ) FS ;
+    - _43_ INV_X1 + PLACED ( 51680 42000 ) N ;
+    - _44_ INV_X1 + PLACED ( 50160 53200 ) N ;
+    - _45_ INV_X1 + PLACED ( 47880 50400 ) FS ;
+    - _46_ INV_X1 + PLACED ( 34960 44800 ) FS ;
+    - _47_ INV_X1 + PLACED ( 35720 44800 ) FS ;
+    - _48_ INV_X1 + PLACED ( 32300 47600 ) N ;
+    - _49_ NAND2_X1 + PLACED ( 39900 42000 ) N ;
+    - _50_ AOI21_X1 + PLACED ( 42180 39200 ) FS ;
+    - _51_ OAI21_X1 + PLACED ( 33060 47600 ) N ;
+    - _52_ AOI211_X1 + PLACED ( 45220 44800 ) FS ;
+    - _53_ AOI211_X1 + PLACED ( 48640 50400 ) FS ;
+    - _54_ AOI211_X1 + PLACED ( 47120 44800 ) FS ;
+    - _55_ AOI211_X1 + PLACED ( 48640 47600 ) N ;
+    - _56_ AOI211_X1 + PLACED ( 45220 42000 ) N ;
+    - _57_ AOI211_X1 + PLACED ( 49780 42000 ) N ;
+    - _58_ AOI211_X1 + PLACED ( 45220 39200 ) FS ;
+    - _59_ AOI211_X1 + PLACED ( 49400 39200 ) FS ;
+    - _60_ AOI211_X1 + PLACED ( 36860 47600 ) N ;
+    - _61_ AOI211_X1 + PLACED ( 39140 50400 ) FS ;
+    - _62_ AOI211_X1 + PLACED ( 34580 42000 ) N ;
+    - _63_ AOI211_X1 + PLACED ( 36480 39200 ) FS ;
+    - _64_ AOI211_X1 + PLACED ( 34580 39200 ) FS ;
+    - _65_ AOI211_X1 + PLACED ( 38380 39200 ) FS ;
+    - _66_ AOI211_X1 + PLACED ( 34580 47600 ) N ;
+    - _67_ AOI211_X1 + PLACED ( 34580 50400 ) FS ;
+    - _68_ DFF_X1 + PLACED ( 43320 36400 ) N ;
+    - _69_ DFF_X1 + PLACED ( 50540 50400 ) FS ;
+    - _70_ DFF_X1 + PLACED ( 50540 47600 ) N ;
+    - _71_ DFF_X1 + PLACED ( 51680 39200 ) FS ;
+    - _72_ DFF_X1 + PLACED ( 50920 36400 ) N ;
+    - _73_ DFF_X1 + PLACED ( 39140 53200 ) N ;
+    - _74_ DFF_X1 + PLACED ( 33060 36400 ) N ;
+    - _75_ DFF_X1 + PLACED ( 33060 33600 ) FS ;
+    - _76_ DFF_X1 + PLACED ( 32300 53200 ) N ;
+END COMPONENTS
+PINS 22 ;
+    - clk + NET clk + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 39340 ) N ;
+    - d[0] + NET d[0] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 44380 ) N ;
+    - d[1] + NET d[1] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 39900 ) N ;
+    - d[2] + NET d[2] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 44940 ) N ;
+    - d[3] + NET d[3] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 40460 ) N ;
+    - d[4] + NET d[4] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 47180 ) N ;
+    - d[5] + NET d[5] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 47740 ) N ;
+    - d[6] + NET d[6] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 41580 ) N ;
+    - d[7] + NET d[7] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 48300 ) N ;
+    - q[0] + NET q[0] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 48860 ) N ;
+    - q[1] + NET q[1] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 49420 ) N ;
+    - q[2] + NET q[2] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 43820 ) N ;
+    - q[3] + NET q[3] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 46060 ) N ;
+    - q[4] + NET q[4] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 49980 ) N ;
+    - q[5] + NET q[5] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 41020 ) N ;
+    - q[6] + NET q[6] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 43260 ) N ;
+    - q[7] + NET q[7] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 50540 ) N ;
+    - ready_i + NET ready_i + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 51100 ) N ;
+    - ready_o + NET ready_o + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 42700 ) N ;
+    - rst + NET rst + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 42140 ) N ;
+    - valid_i + NET valid_i + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 45500 ) N ;
+    - valid_o + NET valid_o + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER metal3 ( -70 -70 ) ( 70 70 )
+        + PLACED ( 70 46620 ) N ;
+END PINS
+NETS 60 ;
+    - _00_ ( _68_ D ) ( _50_ ZN ) + USE SIGNAL ;
+    - _01_ ( _69_ D ) ( _53_ ZN ) + USE SIGNAL ;
+    - _02_ ( _70_ D ) ( _55_ ZN ) + USE SIGNAL ;
+    - _03_ ( _71_ D ) ( _57_ ZN ) + USE SIGNAL ;
+    - _04_ ( _72_ D ) ( _59_ ZN ) + USE SIGNAL ;
+    - _05_ ( _73_ D ) ( _61_ ZN ) + USE SIGNAL ;
+    - _06_ ( _74_ D ) ( _63_ ZN ) + USE SIGNAL ;
+    - _07_ ( _75_ D ) ( _65_ ZN ) + USE SIGNAL ;
+    - _08_ ( _76_ D ) ( _67_ ZN ) + USE SIGNAL ;
+    - _09_ ( _67_ C2 ) ( _38_ ZN ) + USE SIGNAL ;
+    - _10_ ( _65_ C2 ) ( _39_ ZN ) + USE SIGNAL ;
+    - _11_ ( _63_ C2 ) ( _40_ ZN ) + USE SIGNAL ;
+    - _12_ ( _61_ C2 ) ( _41_ ZN ) + USE SIGNAL ;
+    - _13_ ( _59_ C2 ) ( _42_ ZN ) + USE SIGNAL ;
+    - _14_ ( _57_ C2 ) ( _43_ ZN ) + USE SIGNAL ;
+    - _15_ ( _55_ C2 ) ( _44_ ZN ) + USE SIGNAL ;
+    - _16_ ( _53_ C2 ) ( _45_ ZN ) + USE SIGNAL ;
+    - _17_ ( _51_ B2 ) ( _46_ ZN ) + USE SIGNAL ;
+    - _18_ ( _66_ B ) ( _64_ B ) ( _62_ B ) ( _60_ B ) ( _58_ B ) ( _56_ B ) ( _54_ B )
+      ( _52_ B ) ( _50_ B2 ) ( _47_ ZN ) + USE SIGNAL ;
+    - _19_ ( _66_ C1 ) ( _64_ C1 ) ( _62_ C1 ) ( _60_ C1 ) ( _58_ C1 ) ( _56_ C1 ) ( _54_ C1 )
+      ( _52_ C1 ) ( _49_ A2 ) ( _48_ ZN ) + USE SIGNAL ;
+    - _20_ ( _67_ C1 ) ( _65_ C1 ) ( _63_ C1 ) ( _61_ C1 ) ( _59_ C1 ) ( _57_ C1 ) ( _55_ C1 )
+      ( _53_ C1 ) ( _51_ ZN ) + USE SIGNAL ;
+    - _21_ ( _53_ B ) ( _52_ ZN ) + USE SIGNAL ;
+    - _22_ ( _55_ B ) ( _54_ ZN ) + USE SIGNAL ;
+    - _23_ ( _57_ B ) ( _56_ ZN ) + USE SIGNAL ;
+    - _24_ ( _59_ B ) ( _58_ ZN ) + USE SIGNAL ;
+    - _25_ ( _61_ B ) ( _60_ ZN ) + USE SIGNAL ;
+    - _26_ ( _63_ B ) ( _62_ ZN ) + USE SIGNAL ;
+    - _27_ ( _65_ B ) ( _64_ ZN ) + USE SIGNAL ;
+    - _28_ ( _67_ B ) ( _66_ ZN ) + USE SIGNAL ;
+    - _29_ ( _76_ QN ) + USE SIGNAL ;
+    - _30_ ( _75_ QN ) + USE SIGNAL ;
+    - _31_ ( _74_ QN ) + USE SIGNAL ;
+    - _32_ ( _73_ QN ) + USE SIGNAL ;
+    - _33_ ( _72_ QN ) + USE SIGNAL ;
+    - _34_ ( _71_ QN ) + USE SIGNAL ;
+    - _35_ ( _70_ QN ) + USE SIGNAL ;
+    - _36_ ( _69_ QN ) + USE SIGNAL ;
+    - _37_ ( _68_ QN ) + USE SIGNAL ;
+    - clk ( PIN clk ) ( _76_ CK ) ( _75_ CK ) ( _74_ CK ) ( _73_ CK ) ( _72_ CK ) ( _71_ CK )
+      ( _70_ CK ) ( _69_ CK ) ( _68_ CK ) + USE CLOCK ;
+    - d[0] ( PIN d[0] ) ( _52_ A ) + USE SIGNAL ;
+    - d[1] ( PIN d[1] ) ( _54_ A ) + USE SIGNAL ;
+    - d[2] ( PIN d[2] ) ( _56_ A ) + USE SIGNAL ;
+    - d[3] ( PIN d[3] ) ( _58_ A ) + USE SIGNAL ;
+    - d[4] ( PIN d[4] ) ( _60_ A ) + USE SIGNAL ;
+    - d[5] ( PIN d[5] ) ( _62_ A ) + USE SIGNAL ;
+    - d[6] ( PIN d[6] ) ( _64_ A ) + USE SIGNAL ;
+    - d[7] ( PIN d[7] ) ( _66_ A ) + USE SIGNAL ;
+    - q[0] ( PIN q[0] ) ( _69_ Q ) ( _45_ A ) + USE SIGNAL ;
+    - q[1] ( PIN q[1] ) ( _70_ Q ) ( _44_ A ) + USE SIGNAL ;
+    - q[2] ( PIN q[2] ) ( _71_ Q ) ( _43_ A ) + USE SIGNAL ;
+    - q[3] ( PIN q[3] ) ( _72_ Q ) ( _42_ A ) + USE SIGNAL ;
+    - q[4] ( PIN q[4] ) ( _73_ Q ) ( _41_ A ) + USE SIGNAL ;
+    - q[5] ( PIN q[5] ) ( _74_ Q ) ( _40_ A ) + USE SIGNAL ;
+    - q[6] ( PIN q[6] ) ( _75_ Q ) ( _39_ A ) + USE SIGNAL ;
+    - q[7] ( PIN q[7] ) ( _76_ Q ) ( _38_ A ) + USE SIGNAL ;
+    - ready_i ( PIN ready_i ) ( _51_ B1 ) ( _48_ A ) + USE SIGNAL ;
+    - ready_o ( PIN ready_o ) ( _50_ B1 ) ( _49_ ZN ) + USE SIGNAL ;
+    - rst ( PIN rst ) ( _67_ A ) ( _65_ A ) ( _63_ A ) ( _61_ A ) ( _59_ A ) ( _57_ A )
+      ( _55_ A ) ( _53_ A ) ( _50_ A ) + USE SIGNAL ;
+    - valid_i ( PIN valid_i ) ( _51_ A ) ( _47_ A ) + USE SIGNAL ;
+    - valid_o ( PIN valid_o ) ( _68_ Q ) ( _66_ C2 ) ( _64_ C2 ) ( _62_ C2 ) ( _60_ C2 ) ( _58_ C2 )
+      ( _56_ C2 ) ( _54_ C2 ) ( _52_ C2 ) ( _49_ A1 ) ( _46_ A ) + USE SIGNAL ;
+END NETS
+END DESIGN

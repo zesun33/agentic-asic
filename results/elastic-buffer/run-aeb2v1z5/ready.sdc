@@ -1,0 +1,5 @@
+create_clock -name clk -period 2.000 [get_ports clk]
+set_input_delay  -clock clk -min  0.150 [get_ports {rst valid_i ready_i d*}]
+set_input_delay  -clock clk -max  0.400 [get_ports {rst valid_i ready_i d*}]
+set_output_delay -clock clk -min -0.050 [get_ports {ready_o valid_o q*}]
+set_output_delay -clock clk -max  0.400 [get_ports {ready_o valid_o q*}]

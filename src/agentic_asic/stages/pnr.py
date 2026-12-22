@@ -1,9 +1,10 @@
 """Stage 4: Physical Design & Static Timing Analysis via @zesun33/mcp-openroad."""
 
+import math
 import os
 from typing import Any, Dict, Optional
 from agentic_asic.mcp_client import MCPClientSession, MCPServerLocator
-from agentic_asic.stages import PnRStageResult
+from agentic_asic.stages import PnRStageResult, valid_output
 
 
 def _relpath_if_possible(p: str, start: Optional[str]) -> str:
@@ -50,6 +51,7 @@ def run_pnr_stage(
                 passed=False,
                 error_message="Could not resolve @zesun33/mcp-openroad executable",
             )
+        cwd = cwd or os.getcwd()
         session = MCPClientSession(cmd, cwd=cwd)
         owns_session = True
 
@@ -84,36 +86,67 @@ def run_pnr_stage(
                 error_message=f"Invalid response from openroad_pnr: {res}",
             )
 
-        passed = res.get("success", res.get("passed", False))
-        timed_out = bool(res.get("timedOut", res.get("timed_out", False)))
-        timing = res.get("timing") or res.get("metrics") or {}
-        wns = float(timing.get("wns", 0.0))
-        tns = float(timing.get("tns", 0.0))
-        timing_met = timing.get("timingMet", timing.get("timing_met", wns >= 0.0))
-        def_path = res.get("defFile") or res.get("output_def") or output_def
-        errors = res.get("errors") or []
-        if timed_out:
-            err = errors[0] if errors else f"PnR timed out after {timeout_ms} ms"
-        elif errors:
-            err = errors[0]
-        elif not (passed and timing_met):
-            err = f"PnR failed or timing violation: WNS={wns} ns"
+        timing = res.get("timing") or {}
+        wns, tns = timing.get("wns"), timing.get("tns")
+        setup, hold = timing.get("setupSlack"), timing.get("holdSlack")
+        timed_out = bool(res.get("timedOut"))
+        routed = res.get("defFile")
+        executed = (
+            res.get("success") is True and not timed_out and not res.get("errors")
+        )
+        artifacts = valid_output(routed, cwd) and (
+            not detail_route
+            or (res.get("routedWires", 0) > 0 and res.get("routeViolations") == 0)
+        )
+        if platform == "sky130" and detail_route:
+            artifacts = (
+                artifacts
+                and timing.get("parasitics") == "extracted"
+                and valid_output(res.get("spefFile"), cwd)
+            )
+        if platform == "sky130" and pdn and cts:
+            artifacts = artifacts and valid_output(res.get("poweredSpiceFile"), cwd)
+        if owns_session:
+            artifacts = artifacts and valid_output(res.get("timingReportFile"), cwd)
+        measured = (
+            timing.get("valid") is True
+            and timing.get("clockCount") == 1
+            and timing.get("constrainedPaths", 0) > 0
+            and timing.get("clockPeriod") == clock_period_ns
+            and all(
+                type(n) in (int, float) and math.isfinite(n)
+                for n in (wns, tns, setup, hold)
+            )
+        )
+        if not executed:
+            status = "TOOL_ERROR"
+            error = "; ".join(res.get("errors", [])) or "OpenROAD execution failed"
+        elif not artifacts or not measured:
+            status = "INCONCLUSIVE"
+            error = "Missing routed artifacts, valid clock, original constraint or setup/hold evidence"
+        elif timing.get("timingMet") is not True or min(wns, tns, setup, hold) < 0:
+            status = "FAIL"
+            error = (
+                f"Timing violation at {clock_period_ns} ns: setup {setup}, hold {hold}"
+            )
         else:
-            err = None
-
+            status = "PASS"
+            error = None
         return PnRStageResult(
-            stage_name="pnr",
-            passed=passed and timing_met and not timed_out,
+            "pnr",
+            status == "PASS",
+            status=status,
             clock_period_ns=clock_period_ns,
             core_utilization=core_utilization,
             platform=platform,
             wns_ns=wns,
             tns_ns=tns,
-            def_file=def_path,
-            timing_met=timing_met,
+            def_file=routed if artifacts and executed else None,
+            powered_spice=res.get("poweredSpiceFile"),
+            timing_met=status == "PASS" if measured else None,
             timed_out=timed_out,
             details={"pnr": res},
-            error_message=err,
+            error_message=error,
         )
     except Exception as e:
         return PnRStageResult(

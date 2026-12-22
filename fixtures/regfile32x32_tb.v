@@ -11,7 +11,8 @@ module regfile32x32_tb;
     wire [31:0] rdata_a;
     wire [31:0] rdata_b;
 
-    integer i;
+    integer i, pass;
+    reg [31:0] expected [0:31];
 
     regfile32x32 dut (
         .clk(clk),
@@ -36,29 +37,31 @@ module regfile32x32_tb;
         raddr_a = 5'd0;
         raddr_b = 5'd0;
 
-        #20;
+        repeat (2) @(negedge clk);
         rst_n = 1;
-
-        for (i = 0; i < 8; i = i + 1) begin
+        // Read reset state, then a unique word and its complement at every address.
+        for (pass = 0; pass < 3; pass = pass + 1) begin
+            for (i = 0; i < 32; i = i + 1) begin
+                @(negedge clk);
+                expected[i] = pass == 0 ? 0 :
+                    ((32'hA5A50000 + i) ^ {32{pass == 2}});
+                we = pass != 0;
+                waddr = i[4:0];
+                wdata = expected[i];
+            end
             @(negedge clk);
-            we = 1;
-            waddr = i[4:0];
-            wdata = 32'hA5A50000 + i;
-        end
-        @(negedge clk);
-        we = 0;
-
-        for (i = 0; i < 8; i = i + 1) begin
-            raddr_a = i[4:0];
-            raddr_b = 5'd7 - i[4:0];
-            #1;
-            if (rdata_a !== (32'hA5A50000 + i))
-                $fatal(1, "rdata_a mismatch at %0d: got %h", i, rdata_a);
-            if (rdata_b !== (32'hA5A50000 + (7 - i)))
-                $fatal(1, "rdata_b mismatch at %0d: got %h", i, rdata_b);
+            we = 0;
+            wdata = 32'hdeadbeef;
+            for (i = 0; i < 32; i = i + 1) begin
+                raddr_a = i[4:0];
+                raddr_b = 5'd31 - i[4:0];
+                #1;
+                if (rdata_a !== expected[i] || rdata_b !== expected[31-i])
+                    $fatal(1, "pass %0d addr A=%0d B=%0d got %h %h", pass, i, 31-i, rdata_a, rdata_b);
+            end
         end
 
-        $display("PASS: regfile32x32 dual-port readback of 8 locations");
+        $display("PASS: regfile32x32 dual-port readback of 32 locations");
         $finish(0);
     end
 endmodule
